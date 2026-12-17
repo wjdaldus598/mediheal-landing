@@ -1,486 +1,271 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>MEDIHEAL | Brand Story (Portfolio)</title>
-  <link rel="stylesheet" type="text/css" href="../../common/kr/css/fonts.css" media="all">
-  <link rel="stylesheet" type="text/css" href="../../common/kr/css/swiper.min.css" media="all">
-  <link rel="stylesheet" type="text/css" href="../../common/kr/css/common.css" media="all">
-  <link rel="stylesheet" type="text/css" href="../../common/kr/css/medi.css" media="all">
-  <script src="../../common/kr/js/jquery-3.7.1.min.js"></script>
-  <script src="../../common/kr/js/swiper.min.js"></script>
-  <script src="../../common/kr/js/gsap.min.js"></script>
-  <script src="../../common/kr/js/lenis.min.js"></script>
-  <script src="../../common/kr/js/ScrollTrigger.min.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
+  <title>MEDIHEAL — Skin, repaired daily (Portfolio)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../common/kr/css/fonts.css">
+  <link rel="stylesheet" href="../../common/kr/css/common.css">
+  <link rel="stylesheet" href="../../common/kr/css/medi.css">
+  <script src="../../common/kr/js/gsap.min.js" defer></script>
+  <script src="../../common/kr/js/ScrollTrigger.min.js" defer></script>
+  <script src="../../common/kr/js/lenis.min.js" defer></script>
   <script src="../../common/kr/js/medi.js" defer></script>
 </head>
-
 <body class="medi is-loading">
-  <div id="skipNavi">
-    <a href="#contents">본문 영역 바로가기</a>
-  </div>
+  <a href="#contents" class="skip">본문 바로가기</a>
 
-  <!-- intro loader -->
-  <div class="medi-loader" aria-hidden="true">
-    <div class="loader-inner">
-      <img class="loader-logo" src="../../common/kr/images/medi/img-logotype.png" alt="">
-      <span class="loader-count"><b>0</b>%</span>
+  <!-- loader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-bg"></div>
+    <div class="loader-frame">
+      <img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt="">
+      <img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt="">
+      <img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt="">
+      <img src="../../common/kr/images/medi/mood/img-mood-model-close.jpg" alt="">
+      <img src="../../common/kr/images/medi/mood/img-mood-model-care.jpg" alt="">
+      <img src="../../common/kr/images/medi/mood/img-mood-model-main.jpg" alt="">
     </div>
-    <span class="loader-bar"><i></i></span>
+    <p class="loader-meta mono"><span>Mediheal®</span><span>Skin Lab — Seoul</span></p>
+    <p class="loader-count serif"><span class="num">0</span><sup class="mono">%</sup></p>
   </div>
-  <!-- // intro loader -->
 
-  <!-- custom cursor -->
-  <div class="medi-cursor is-hidden" aria-hidden="true">
-    <span class="cursor-ring"><em class="cursor-txt"></em></span>
-    <span class="cursor-dot"></span>
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor-label mono"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="logo" data-scroll><img src="../../common/kr/images/medi/img-logotype.png" alt="MEDIHEAL"></a>
+    <nav class="gnb mono" aria-label="주요 메뉴">
+      <a href="#philosophy" data-scroll><i>01</i>Philosophy</a>
+      <a href="#lab" data-scroll><i>02</i>The Lab</a>
+      <a href="#index" data-scroll><i>03</i>Index</a>
+      <a href="#ritual" data-scroll><i>04</i>Ritual</a>
+    </nav>
+    <p class="clock mono">Seoul <span class="clock-time">00:00:00</span></p>
+    <button type="button" class="btn-menu mono" aria-expanded="false" aria-controls="menuPanel"><span>Menu</span></button>
+  </header>
+  <div class="menu-panel" id="menuPanel" aria-hidden="true">
+    <nav class="menu-list serif" aria-label="모바일 메뉴">
+      <a href="#philosophy" data-scroll><i class="mono">01</i>Philosophy</a>
+      <a href="#lab" data-scroll><i class="mono">02</i><em>The Lab</em></a>
+      <a href="#index" data-scroll><i class="mono">03</i>Index</a>
+      <a href="#ritual" data-scroll><i class="mono">04</i><em>Ritual</em></a>
+    </nav>
+    <p class="menu-foot mono">Portfolio — Not affiliated with L&amp;P Cosmetic</p>
   </div>
-  <!-- // custom cursor -->
 
-  <div id="wrap" class="medi-wrap">
-    <!-- header -->
-    <header class="medi-header" id="mediHeader">
-      <div class="header-inner">
-        <h1 class="logo">
-          <a href="#mediVisual"><img src="../../common/kr/images/medi/img-logotype.png" alt="MEDIHEAL"></a>
-        </h1>
-        <nav class="gnb" aria-label="주요 메뉴">
-          <ul>
-            <li><a class="f-b4-m" href="#mediStory">Brand</a></li>
-            <li><a class="f-b4-m" href="#mediIngredient">Ingredient</a></li>
-            <li><a class="f-b4-m" href="#mediProduct">Best</a></li>
-            <li><a class="f-b4-m" href="#mediRoutine">Routine</a></li>
-          </ul>
-        </nav>
-        <button class="btn-menu" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-      </div>
-    </header>
-    <!-- // header -->
-
+  <div id="wrap">
     <main id="contents">
-      <!-- hero sec -->
-      <section class="hero-sec" id="mediVisual">
+
+      <!-- hero -->
+      <section class="hero" id="top">
         <div class="hero-stage">
-          <canvas class="hero-canvas" aria-hidden="true"></canvas>
-          <span class="hero-noise" aria-hidden="true"></span>
+          <p class="hero-meta hero-meta--tl mono"><span>(Skin Lab)</span><span>Est. 2009 — Seoul, KR</span></p>
+          <p class="hero-meta hero-meta--tr">Clinical sheet-mask care,<br>built around one simple habit.<span class="ko">하루 한 장, 피부가 회복하는 시간</span></p>
 
-          <h2 class="hero-tit">
-            <span class="hero-word word-medi"><span class="chars">MEDI</span></span>
-            <span class="hero-word word-heal"><span class="chars">HEAL</span></span>
-            <span class="blind">MEDIHEAL, Skin First Heal Daily</span>
-          </h2>
-          <p class="hero-cap cap-medi f-h2">피부 본연의 힘을 위한</p>
-          <p class="hero-cap cap-heal f-h2">데일리 힐링 솔루션</p>
+          <h1 class="hero-title serif">
+            <span class="hero-word hero-word--l" aria-hidden="true"><span class="chars">Medi</span></span>
+            <span class="hero-word hero-word--r" aria-hidden="true"><em class="chars">heal</em></span>
+            <span class="blind">MEDIHEAL</span>
+          </h1>
 
-          <div class="hero-obj" aria-hidden="true">
-            <span class="obj-glow"></span>
-            <span class="obj obj-back"><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></span>
-            <span class="obj obj-sub"><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></span>
-            <span class="obj obj-main"><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></span>
-          </div>
-
-          <p class="hero-copy f-b1-r">Skin First,<br>Heal Daily.</p>
-
-          <div class="hero-expand">
-            <div class="expand-img"><img src="../../common/kr/images/medi/mood/img-mood-model-main.jpg" alt=""></div>
-            <div class="expand-txt">
-              <p class="expand-eyebrow f-b4-b">SINCE 2009, HEALING YOUR SKIN</p>
-              <p class="expand-tit"><span class="line"><span>매일 한 장,</span></span><span class="line"><span>피부가 회복하는 시간</span></span></p>
+          <div class="hero-frame">
+            <div class="hero-frame-img"><img src="../../common/kr/images/medi/mood/img-mood-model-main.jpg" alt="피부에 크림을 바르고 웃는 모델"></div>
+            <div class="hero-over">
+              <p class="hero-over-tit serif">
+                <span class="ln"><span>One sheet.</span></span>
+                <span class="ln"><span><em>Twenty minutes.</em></span></span>
+                <span class="ln"><span>Every day.</span></span>
+              </p>
             </div>
           </div>
 
-          <a class="scroll-down magnetic" href="#mediStory" data-cursor="scroll"><span class="f-d2-b">SCROLL</span><i></i></a>
+          <p class="hero-meta hero-meta--bl mono"><span class="dot"></span>Scroll to explore</p>
+          <p class="hero-meta hero-meta--br mono">Move your cursor ↘</p>
+          <div class="trail" aria-hidden="true"></div>
         </div>
       </section>
-      <!-- // hero sec -->
 
-      <!-- story sec : 흩어진 단어 → 문장 -->
-      <section class="story-sec" id="mediStory" data-header="light">
-        <div class="story-pin">
-          <span class="story-line" aria-hidden="true"></span>
-          <p class="spread-line" aria-label="Heal your skin, every single day.">
-            <span class="spread-word" aria-hidden="true">Heal</span>
-            <span class="spread-word" aria-hidden="true">your skin,</span>
-            <span class="spread-word" aria-hidden="true">every</span>
-            <span class="spread-word" aria-hidden="true">single</span>
-            <span class="spread-word" aria-hidden="true"><em>day.</em></span>
-          </p>
-          <div class="inner">
-            <p class="sec-label f-b4-b">BRAND STORY</p>
-            <p class="story-txt">
-              메디힐은 <strong>피부가 스스로 회복하는 힘</strong>을 믿습니다.
-              매일의 작은 케어가 쌓여 건강한 피부가 된다는 생각으로,
-              한 장의 마스크에 <strong>진심을 담아</strong> 만듭니다.
-            </p>
-          </div>
-          <div class="story-float" aria-hidden="true">
-            <span class="float-img float-1"><img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt=""></span>
-            <span class="float-img float-2"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></span>
-            <span class="float-img float-3"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt=""></span>
-          </div>
+      <!-- 01 philosophy -->
+      <section class="philo" id="philosophy">
+        <div class="sec-head mono"><span>(01)</span><span>Philosophy</span><span class="rule"></span><span>Since 2009</span></div>
+        <p class="philo-txt">
+          We believe skin already <em>knows</em> how to heal<span class="chip"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt=""></span>
+          Our job is to give it the <em>right</em> conditions<span class="chip"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></span>
+          — one sheet, twenty minutes, <em>every single day.</em><span class="chip"><img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt=""></span>
+        </p>
+        <div class="philo-foot">
+          <p class="philo-ko">메디힐은 피부가 스스로 회복하는 힘을 믿습니다. 매일의 작은 케어가 쌓여 건강한 피부가 된다는 생각으로, 한 장의 마스크에 진심을 담아 만듭니다.</p>
+          <ul class="stats">
+            <li><strong class="serif" data-count="2009">2009</strong><span class="mono">Founded in Seoul</span></li>
+            <li><strong class="serif" data-count="4">4</strong><span class="mono">Core actives</span></li>
+            <li><strong class="serif" data-count="10" data-suffix="+">10+</strong><span class="mono">Signature formulas</span></li>
+            <li><strong class="serif" data-count="20" data-suffix="′">20′</strong><span class="mono">Daily ritual</span></li>
+          </ul>
         </div>
       </section>
-      <!-- // story sec -->
 
-      <!-- value sec : 전체 화면 이미지 위로 쌓이는 카드 -->
-      <section class="value-sec" id="mediValue">
-        <div class="value-stage">
-          <div class="value-bg"><img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt=""></div>
-          <h2 class="value-tit"><span class="f-b4-b">OUR VALUE</span>Why MEDIHEAL</h2>
-          <ul class="value-cards">
-            <li class="value-card">
-              <div class="card-head">
-                <span class="f-d1-m">DERMA SCIENCE</span>
-                <span class="f-d1-m">(01)</span>
+      <!-- 02 lab -->
+      <section class="lab" id="lab">
+        <div class="lab-pin">
+          <div class="sec-head mono"><span>(02)</span><span>The Lab</span><span class="rule"></span><span class="lab-count"><b>00</b> / 04</span></div>
+          <div class="lab-track">
+            <article class="lab-intro">
+              <h2 class="lab-intro-tit serif"><span class="ln"><span>Four actives,</span></span><span class="ln"><span><em>one ritual.</em></span></span></h2>
+              <p class="lab-intro-txt">Each line starts from a single ingredient, studied until it earns its place on the sheet.<span class="ko">하나의 성분에서 시작해, 한 장의 시트가 됩니다.</span></p>
+            </article>
+            <article class="lab-panel">
+              <div class="lab-img"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt="초록 잎"></div>
+              <div class="lab-body">
+                <span class="lab-no mono">A—01</span>
+                <h3 class="lab-name serif">Madeca<em>ssoside</em></h3>
+                <p class="lab-ko">마데카소사이드</p>
+                <p class="lab-desc">Derived from Centella asiatica. Calms visible redness and supports a stressed barrier.</p>
+                <p class="lab-tags mono">[Soothing] [Barrier] [Redness]</p>
+                <img class="lab-product" src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt="마데카소사이드 에센셜 마스크">
               </div>
-              <div class="card-img"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></div>
-              <strong class="card-tit f-t2">피부를 먼저 연구합니다</strong>
-              <p class="card-txt f-b3-r">피부 고민을 분석하고, 효과적인 성분 조합을 찾는 것에서 모든 제품이 시작됩니다.</p>
-            </li>
-            <li class="value-card">
-              <div class="card-head">
-                <span class="f-d1-m">DAILY HEALING</span>
-                <span class="f-d1-m">(02)</span>
+            </article>
+            <article class="lab-panel">
+              <div class="lab-img"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt="잎 위의 물방울"></div>
+              <div class="lab-body">
+                <span class="lab-no mono">A—02</span>
+                <h3 class="lab-name serif">Tea <em>Tree</em></h3>
+                <p class="lab-ko">티트리</p>
+                <p class="lab-desc">A clean, cooling active for oily, blemish-prone skin and the shine that comes with it.</p>
+                <p class="lab-tags mono">[Sebum] [Clarity] [Fresh]</p>
+                <img class="lab-product" src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt="티트리 트러블 패드">
               </div>
-              <div class="card-img"><img src="../../common/kr/images/medi/mood/img-mood-model-care.jpg" alt=""></div>
-              <strong class="card-tit f-t2">매일 이어지는 케어</strong>
-              <p class="card-txt f-b3-r">특별한 날이 아닌 매일, 부담 없이 이어갈 수 있는 루틴을 제안합니다.</p>
-            </li>
-            <li class="value-card">
-              <div class="card-head">
-                <span class="f-d1-m">GENTLE CARE</span>
-                <span class="f-d1-m">(03)</span>
+            </article>
+            <article class="lab-panel">
+              <div class="lab-img"><img src="../../common/kr/images/medi/mood/img-mood-model-close.jpg" alt="모델 클로즈업"></div>
+              <div class="lab-body">
+                <span class="lab-no mono">A—03</span>
+                <h3 class="lab-name serif">Coll<em>agen</em></h3>
+                <p class="lab-ko">콜라겐</p>
+                <p class="lab-desc">Hydrolysed collagen in a gel sheet that holds moisture and leaves skin springy.</p>
+                <p class="lab-tags mono">[Firmness] [Elasticity] [Glow]</p>
+                <img class="lab-product" src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt="하이퍼 콜라겐 젤 마스크">
               </div>
-              <div class="card-img"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt=""></div>
-              <strong class="card-tit f-t2">편안한 사용감</strong>
-              <p class="card-txt f-b3-r">민감한 피부도 편안하도록 순하고 산뜻한 사용감을 고민합니다.</p>
-            </li>
-          </ul>
+            </article>
+            <article class="lab-panel">
+              <div class="lab-img"><img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt="크림 텍스처"></div>
+              <div class="lab-body">
+                <span class="lab-no mono">A—04</span>
+                <h3 class="lab-name serif">Rose <em>PDRN</em></h3>
+                <p class="lab-ko">로즈 PDRN</p>
+                <p class="lab-desc">Rose-derived PDRN for dull, tired skin. Brings back a smooth, even finish.</p>
+                <p class="lab-tags mono">[Radiance] [Texture] [Renewal]</p>
+                <img class="lab-product" src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt="로즈 PDRN 에센셜 마스크">
+              </div>
+            </article>
+          </div>
+          <div class="lab-progress" aria-hidden="true"><i></i></div>
         </div>
       </section>
-      <!-- // value sec -->
 
-      <!-- number sec : 굴러가는 숫자 -->
-      <section class="number-sec" id="mediNumber" data-header="light">
-        <div class="inner">
-          <p class="sec-label f-b4-b">MEDIHEAL IN NUMBERS</p>
-          <h2 class="sec-tit f-d3">숫자로 보는 메디힐</h2>
-          <ul class="number-list">
-            <li class="number-item">
-              <strong class="num" data-num="2009" aria-label="2009">2009</strong>
-              <span class="label f-b3-m">Since</span>
-              <p class="txt f-b4-r">메디힐 브랜드가<br>시작된 해</p>
-            </li>
-            <li class="number-item">
-              <strong class="num" data-num="4" aria-label="4">4</strong>
-              <span class="label f-b3-m">Key Ingredients</span>
-              <p class="txt f-b4-r">피부 고민별로 고른<br>핵심 성분</p>
-            </li>
-            <li class="number-item">
-              <strong class="num" data-num="10" aria-label="10">10</strong>
-              <span class="label f-b3-m">Best Items</span>
-              <p class="txt f-b4-r">이 페이지에서 소개하는<br>베스트 아이템</p>
-            </li>
-            <li class="number-item">
-              <strong class="num" data-num="20" data-suffix="min" aria-label="20분">20</strong>
-              <span class="label f-b3-m">Minutes a day</span>
-              <p class="txt f-b4-r">시트 마스크 하나로<br>충분한 하루 케어</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <!-- // number sec -->
-
-      <!-- ingredient sec -->
-      <section class="ingredient-sec" id="mediIngredient">
-        <div class="ingredient-head inner">
-          <p class="sec-label f-b4-b">KEY INGREDIENT</p>
-          <h2 class="sec-tit f-d3">피부 고민별<br>핵심 성분</h2>
-        </div>
-        <div class="ingredient-progress" aria-hidden="true"><i></i></div>
-        <div class="ingredient-track">
-          <article class="ingredient-panel" style="--panel-color: #0d4f56;">
-            <div class="panel-bg"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt=""></div>
-            <div class="panel-txt">
-              <span class="panel-num f-b4-b">01 / 04</span>
-              <h3 class="panel-tit">Madecassoside</h3>
-              <p class="panel-desc f-b3-r">병풀 유래 마데카소사이드로<br>예민해진 피부를 진정시키고 장벽을 케어합니다.</p>
-              <span class="panel-tag f-d1-m">#진정 #트러블케어</span>
-            </div>
-            <div class="panel-product"><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt="마데카소사이드 에센셜 마스크"></div>
-          </article>
-          <article class="ingredient-panel" style="--panel-color: #3f8a4a;">
-            <div class="panel-bg"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></div>
-            <div class="panel-txt">
-              <span class="panel-num f-b4-b">02 / 04</span>
-              <h3 class="panel-tit">Tea Tree</h3>
-              <p class="panel-desc f-b3-r">산뜻한 티트리 성분이<br>번들거림과 트러블 고민을 덜어줍니다.</p>
-              <span class="panel-tag f-d1-m">#피지케어 #산뜻함</span>
-            </div>
-            <div class="panel-product"><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt="티트리 트러블 패드"></div>
-          </article>
-          <article class="ingredient-panel" style="--panel-color: #3c6fa8;">
-            <div class="panel-bg"><img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt=""></div>
-            <div class="panel-txt">
-              <span class="panel-num f-b4-b">03 / 04</span>
-              <h3 class="panel-tit">Collagen</h3>
-              <p class="panel-desc f-b3-r">탄력 있는 피부결을 위한 콜라겐 케어로<br>촘촘하고 생기 있는 피부를 완성합니다.</p>
-              <span class="panel-tag f-d1-m">#탄력 #보습</span>
-            </div>
-            <div class="panel-product"><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt="하이퍼 콜라겐 젤 마스크"></div>
-          </article>
-          <article class="ingredient-panel" style="--panel-color: #b5405a;">
-            <div class="panel-bg"><img src="../../common/kr/images/medi/mood/img-mood-model-close.jpg" alt=""></div>
-            <div class="panel-txt">
-              <span class="panel-num f-b4-b">04 / 04</span>
-              <h3 class="panel-tit">Rose PDRN</h3>
-              <p class="panel-desc f-b3-r">로즈 PDRN이 지친 피부에<br>건강한 윤기와 활력을 더합니다.</p>
-              <span class="panel-tag f-d1-m">#윤기 #생기</span>
-            </div>
-            <div class="panel-product"><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt="로즈 PDRN 에센셜 마스크"></div>
-          </article>
-        </div>
-      </section>
-      <!-- // ingredient sec -->
-
-      <!-- pattern sec : 기울어진 제품 패턴 -->
-      <section class="pattern-sec" aria-label="메디힐 제품 패턴">
-        <div class="pattern-rows" aria-hidden="true">
-          <ul class="pattern-row">
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></li>
-          </ul>
-          <ul class="pattern-row">
-              <li><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></li>
-          </ul>
-          <ul class="pattern-row">
-              <li><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></li>
-              <li><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></li>
-          </ul>
-        </div>
-        <p class="pattern-copy"><span>Your daily</span><span>healing mask</span></p>
-      </section>
-      <!-- // pattern sec -->
-
-      <!-- product sec -->
-      <section class="product-sec" id="mediProduct" data-header="light">
-        <div class="inner">
-          <div class="product-head">
-            <div>
-              <p class="sec-label f-b4-b">BEST SELLER</p>
-              <h2 class="sec-tit f-d3">매일 손이 가는<br>메디힐 베스트</h2>
-            </div>
-            <div class="product-tab" role="tablist" aria-label="제품 카테고리">
-              <button class="tab-btn f-b4-m is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-              <button class="tab-btn f-b4-m" type="button" role="tab" aria-selected="false" data-filter="mask">Mask</button>
-              <button class="tab-btn f-b4-m" type="button" role="tab" aria-selected="false" data-filter="pad">Pad</button>
-              <button class="tab-btn f-b4-m" type="button" role="tab" aria-selected="false" data-filter="patch">Eye Patch</button>
-            </div>
+      <!-- 03 index -->
+      <section class="index" id="index">
+        <div class="sec-head mono"><span>(03)</span><span>Index</span><span class="rule"></span><span>Signature formulas</span></div>
+        <div class="index-head">
+          <h2 class="index-tit serif"><span class="ln"><span>Index<sup class="mono">(<b class="index-num">10</b>)</sup></span></span></h2>
+          <div class="index-filter mono" role="group" aria-label="제품 분류">
+            <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="mask" aria-pressed="false">Masks</button>
+            <button type="button" data-filter="pad" aria-pressed="false">Pads</button>
+            <button type="button" data-filter="patch" aria-pressed="false">Patches</button>
+            <button type="button" data-filter="serum" aria-pressed="false">Serum</button>
           </div>
         </div>
-        <div class="product-slider swiper" data-cursor="drag">
-          <ul class="swiper-wrapper">
-            <li class="swiper-slide product-item" data-cate="mask">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></div>
-              <span class="cate f-d1-m">Sheet Mask</span>
-              <strong class="name f-h3">마데카소사이드 에센셜 마스크</strong>
-              <p class="desc f-b4-r">예민한 피부 진정 케어</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="mask">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></div>
-              <span class="cate f-d1-m">Sheet Mask</span>
-              <strong class="name f-h3">세라마이드 에센셜 마스크</strong>
-              <p class="desc f-b4-r">촉촉한 보습 장벽 케어</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="mask">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></div>
-              <span class="cate f-d1-m">Sheet Mask</span>
-              <strong class="name f-h3">로즈 PDRN 에센셜 마스크</strong>
-              <p class="desc f-b4-r">건강한 윤기 케어</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="mask">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></div>
-              <span class="cate f-d1-m">Gel Mask</span>
-              <strong class="name f-h3">하이퍼 콜라겐 젤 마스크</strong>
-              <p class="desc f-b4-r">탄력 밀착 케어</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="pad">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></div>
-              <span class="cate f-d1-m">Toner Pad</span>
-              <strong class="name f-h3">티트리 트러블 패드</strong>
-              <p class="desc f-b4-r">산뜻한 피지 정돈</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="pad">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></div>
-              <span class="cate f-d1-m">Toner Pad</span>
-              <strong class="name f-h3">워터마이드 모이스처 패드</strong>
-              <p class="desc f-b4-r">수분 가득 보습 패드</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="patch">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></div>
-              <span class="cate f-d1-m">Eye Patch</span>
-              <strong class="name f-h3">레티놀 콜라겐 아이 앰플 패치</strong>
-              <p class="desc f-b4-r">눈가 탄력 집중 케어</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="patch">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></div>
-              <span class="cate f-d1-m">Eye Patch</span>
-              <strong class="name f-h3">비타 콜라겐 아이 앰플 패치</strong>
-              <p class="desc f-b4-r">눈가 생기 케어</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="patch">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></div>
-              <span class="cate f-d1-m">Eye Patch</span>
-              <strong class="name f-h3">비타민C 캡슐 아이 패치</strong>
-              <p class="desc f-b4-r">맑은 눈가 브라이트닝</p>
-            </li>
-            <li class="swiper-slide product-item" data-cate="mask">
-              <div class="img"><img src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></div>
-              <span class="cate f-d1-m">Serum</span>
-              <strong class="name f-h3">마데카소사이드 블레미쉬 세럼</strong>
-              <p class="desc f-b4-r">트러블 자국 케어</p>
-            </li>
-          </ul>
-          <div class="inner product-ctrl">
-            <div class="swiper-scrollbar"></div>
-            <div class="nav-btns">
-              <button class="swiper-button-prev" type="button" aria-label="이전 제품"></button>
-              <button class="swiper-button-next" type="button" aria-label="다음 제품"></button>
-            </div>
-          </div>
-        </div>
+        <ul class="index-list">
+          <li class="row" data-cate="mask"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">01</span><strong class="row-name">Madecassoside Essential Mask</strong><span class="row-ko">마데카소사이드 에센셜 마스크</span><span class="row-cate mono">Sheet Mask</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></a></li>
+          <li class="row" data-cate="mask"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">02</span><strong class="row-name">Ceramide Essential Mask</strong><span class="row-ko">세라마이드 에센셜 마스크</span><span class="row-cate mono">Sheet Mask</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-ceramide-mask.png" alt=""></a></li>
+          <li class="row" data-cate="mask"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">03</span><strong class="row-name">Rose PDRN Essential Mask</strong><span class="row-ko">로즈 PDRN 에센셜 마스크</span><span class="row-cate mono">Sheet Mask</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></a></li>
+          <li class="row" data-cate="mask"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">04</span><strong class="row-name">Hyper Collagen Gel Mask</strong><span class="row-ko">하이퍼 콜라겐 젤 마스크</span><span class="row-cate mono">Gel Mask</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-collagen-mask.jpg" alt=""></a></li>
+          <li class="row" data-cate="pad"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">05</span><strong class="row-name">Tea Tree Trouble Pad</strong><span class="row-ko">티트리 트러블 패드</span><span class="row-cate mono">Toner Pad</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></a></li>
+          <li class="row" data-cate="pad"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">06</span><strong class="row-name">Watermide Moisture Pad</strong><span class="row-ko">워터마이드 모이스처 패드</span><span class="row-cate mono">Toner Pad</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></a></li>
+          <li class="row" data-cate="patch"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">07</span><strong class="row-name">Retinol Collagen Eye Patch</strong><span class="row-ko">레티놀 콜라겐 아이 앰플 패치</span><span class="row-cate mono">Eye Patch</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></a></li>
+          <li class="row" data-cate="patch"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">08</span><strong class="row-name">Vita Collagen Eye Patch</strong><span class="row-ko">비타 콜라겐 아이 앰플 패치</span><span class="row-cate mono">Eye Patch</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-vita-patch.jpg" alt=""></a></li>
+          <li class="row" data-cate="patch"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">09</span><strong class="row-name">Vitamin C Capsule Eye Patch</strong><span class="row-ko">비타민C 캡슐 아이 패치</span><span class="row-cate mono">Eye Patch</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-vitac-patch.jpg" alt=""></a></li>
+          <li class="row" data-cate="serum"><a href="https://mediheal.com" target="_blank" rel="noopener" data-cursor="Open"><span class="row-bg"></span><span class="row-no mono">10</span><strong class="row-name">Madecassoside Blemish Serum</strong><span class="row-ko">마데카소사이드 블레미쉬 세럼</span><span class="row-cate mono">Serum</span><span class="row-arr" aria-hidden="true">↗</span><img class="row-thumb" src="../../common/kr/images/medi/product/img-product-madeca-serum.jpg" alt=""></a></li>
+        </ul>
+        <div class="follower" aria-hidden="true"><div class="follower-inner"></div></div>
       </section>
-      <!-- // product sec -->
 
-      <!-- routine sec -->
-      <section class="routine-sec" id="mediRoutine" data-header="light">
-        <div class="routine-wrap inner">
-          <div class="routine-visual">
-            <div class="routine-img is-on" data-step="0"><img src="../../common/kr/images/medi/mood/img-mood-model-care.jpg" alt=""></div>
-            <div class="routine-img" data-step="1"><img src="../../common/kr/images/medi/product/img-product-watermide-pad.jpg" alt=""></div>
-            <div class="routine-img" data-step="2"><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></div>
-            <div class="routine-img" data-step="3"><img src="../../common/kr/images/medi/product/img-product-retinol-patch.jpg" alt=""></div>
-            <ol class="routine-dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li></ol>
+      <!-- 04 ritual -->
+      <section class="ritual" id="ritual">
+        <div class="sec-head mono"><span>(04)</span><span>Ritual</span><span class="rule"></span><span>20 minutes a day</span></div>
+        <div class="ritual-grid">
+          <div class="ritual-side">
+            <div class="ritual-num serif" aria-hidden="true"><span class="ritual-num-track"><span>01</span><span>02</span><span>03</span><span>04</span></span></div>
+            <p class="ritual-side-txt">A four-step routine that fits between brushing your teeth and going to bed.<span class="ko">하루 20분, 힐링 루틴</span></p>
           </div>
-          <div class="routine-steps">
-            <p class="sec-label f-b4-b">DAILY ROUTINE</p>
-            <h2 class="sec-tit f-d3">하루 20분,<br>힐링 루틴</h2>
-            <ol class="step-list">
-              <li class="step-item">
-                <span class="step f-b4-b">STEP 01</span>
-                <strong class="tit f-t2">Cleansing</strong>
-                <p class="txt f-b3-r">미온수로 가볍게 세안해<br>피부를 케어 받을 준비 상태로 만들어 주세요.</p>
-              </li>
-              <li class="step-item">
-                <span class="step f-b4-b">STEP 02</span>
-                <strong class="tit f-t2">Toner Pad</strong>
-                <p class="txt f-b3-r">패드로 피부결을 정돈하고<br>수분을 1차로 채워 주세요.</p>
-              </li>
-              <li class="step-item">
-                <span class="step f-b4-b">STEP 03</span>
-                <strong class="tit f-t2">Sheet Mask</strong>
-                <p class="txt f-b3-r">15~20분간 마스크를 붙여<br>에센스를 충분히 흡수시켜 주세요.</p>
-              </li>
-              <li class="step-item">
-                <span class="step f-b4-b">STEP 04</span>
-                <strong class="tit f-t2">Eye Patch</strong>
-                <p class="txt f-b3-r">마지막으로 눈가에 패치를 붙여<br>집중 케어로 마무리하세요.</p>
-              </li>
-            </ol>
-          </div>
+          <ol class="ritual-steps">
+            <li class="step">
+              <div class="step-img"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></div>
+              <div class="step-txt"><span class="mono">Step 01 — 2 min</span><h3 class="serif">Cleanse</h3><p>클렌징 후 토너 패드로 결을 정돈합니다.</p></div>
+            </li>
+            <li class="step">
+              <div class="step-img"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt=""></div>
+              <div class="step-txt"><span class="mono">Step 02 — 1 min</span><h3 class="serif"><em>Prep</em></h3><p>피부 고민에 맞는 마스크를 고릅니다.</p></div>
+            </li>
+            <li class="step">
+              <div class="step-img"><img src="../../common/kr/images/medi/mood/img-mood-model-care.jpg" alt=""></div>
+              <div class="step-txt"><span class="mono">Step 03 — 15 min</span><h3 class="serif">Mask</h3><p>얼굴에 밀착시키고 10~20분 휴식합니다.</p></div>
+            </li>
+            <li class="step">
+              <div class="step-img"><img src="../../common/kr/images/medi/mood/img-mood-cream.jpg" alt=""></div>
+              <div class="step-txt"><span class="mono">Step 04 — 2 min</span><h3 class="serif"><em>Seal</em></h3><p>남은 에센스를 두드려 흡수시키고 크림으로 마무리합니다.</p></div>
+            </li>
+          </ol>
         </div>
       </section>
-      <!-- // routine sec -->
 
-      <!-- outro sec -->
-      <section class="outro-sec" id="mediOutro">
-        <div class="outro-bg"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></div>
-        <div class="outro-txt">
-          <p class="outro-tit"><span class="line"><span>Heal your skin,</span></span><span class="line"><span>every single day.</span></span></p>
-          <a class="btn-outline magnetic f-b3-b" href="https://mediheal.com/" target="_blank" rel="noopener" title="새 창 열림">공식 사이트 바로가기</a>
-        </div>
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span>MEDIHEAL · MADECASSOSIDE · TEA TREE · COLLAGEN · ROSE PDRN · </span>
-            <span>MEDIHEAL · MADECASSOSIDE · TEA TREE · COLLAGEN · ROSE PDRN · </span>
-            <span>MEDIHEAL · MADECASSOSIDE · TEA TREE · COLLAGEN · ROSE PDRN · </span>
-            <span>MEDIHEAL · MADECASSOSIDE · TEA TREE · COLLAGEN · ROSE PDRN · </span>
+      <!-- outro -->
+      <section class="outro" id="outro">
+        <div class="outro-marquee serif" aria-hidden="true">
+          <div class="mq-track">
+            <span class="mq-item">Heal <em>daily</em></span><i class="mq-img"><img src="../../common/kr/images/medi/mood/img-mood-model-close.jpg" alt=""></i>
+            <span class="mq-item">Heal <em>daily</em></span><i class="mq-img"><img src="../../common/kr/images/medi/mood/img-mood-leaves.jpg" alt=""></i>
+            <span class="mq-item">Heal <em>daily</em></span><i class="mq-img"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></i>
           </div>
         </div>
+        <div class="outro-cta">
+          <p class="outro-txt">Ready when your skin is.<span class="ko">오늘 밤, 한 장부터.</span></p>
+          <a href="https://mediheal.com" class="cta magnetic" target="_blank" rel="noopener" data-cursor="Go">
+            <span class="cta-in"><span class="mono">Official store</span><span class="serif"><em>Visit</em> ↗</span></span>
+          </a>
+        </div>
       </section>
-      <!-- // outro sec -->
     </main>
 
-    <!-- footer -->
-    <footer class="medi-footer">
-      <div class="inner">
-        <img class="footer-logo" src="../../common/kr/images/medi/img-logotype.png" alt="MEDIHEAL">
-        <p class="notice f-d1-r">본 페이지는 개인 포트폴리오용으로 제작된 비공식 페이지이며, 상업적 목적이 없습니다.<br>MEDIHEAL 로고 및 제품 이미지의 저작권·상표권은 (주)엘앤피코스메틱에 있습니다.</p>
-        <p class="credit f-d2-r">Mood photos from Unsplash (Unsplash License) · Look Studio, Kamila Maciejewska, Jocelyn Morales, Andrzej Pokrzywiec, João Lucas Stutz</p>
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <span class="mono foot-lab">Index</span>
+          <a href="#philosophy" data-scroll>Philosophy</a><a href="#lab" data-scroll>The Lab</a><a href="#index" data-scroll>Index</a><a href="#ritual" data-scroll>Ritual</a>
+        </div>
+        <div class="foot-col">
+          <span class="mono foot-lab">Notice</span>
+          <p>본 페이지는 개인 포트폴리오용으로 제작된 비공식 페이지이며, 상업적 목적이 없습니다. MEDIHEAL 로고 및 제품 이미지의 저작권·상표권은 (주)엘앤피코스메틱에 있습니다.</p>
+        </div>
+        <div class="foot-col">
+          <span class="mono foot-lab">Credits</span>
+          <p>Mood photos from Unsplash (Unsplash License) — Look Studio, Kamila Maciejewska, Jocelyn Morales, Andrzej Pokrzywiec, João Lucas Stutz</p>
+        </div>
+        <div class="foot-col foot-col--r">
+          <span class="mono foot-lab">Local time</span>
+          <p class="mono">Seoul, KR — <span class="clock-time">00:00:00</span></p>
+          <a href="#top" class="to-top mono" data-scroll>Back to top ↑</a>
+        </div>
       </div>
-      <p class="footer-mark" aria-hidden="true"><span class="chars">MEDIHEAL</span></p>
+      <p class="foot-mark serif" aria-hidden="true"><span class="chars">Mediheal</span></p>
     </footer>
-    <!-- // footer -->
   </div>
 </body>
-
 </html>

@@ -21,7 +21,6 @@ button:disabled {cursor: default;}
 button::-moz-focus-inner {padding: 0; border: 0;}
 article, aside, details, figcaption, figure, footer, header, hgroup, main, nav, section, summary {display: block;}
 strong, b, th {font-family: "Pretendard-Regular", sans-serif;}
-.swiper-button-prev:after, .swiper-button-next:after {display: none;}
 /* --------------------------------------------- Reset END --------------------------------------------- */
 
 
