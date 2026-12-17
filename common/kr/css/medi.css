@@ -87,6 +87,8 @@ html:not(.js) .loader {display: none;}
 /* ---------- hero ---------- */
 .hero {position: relative; height: 100vh; height: 100svh;}
 .hero-stage {position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bone);}
+.hero-gl {position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none;}
+.hero.is-gl .hero-frame-img {visibility: hidden;}
 .hero-frame {position: absolute; inset: 0; z-index: 1; clip-path: inset(var(--fy) var(--fx) var(--fy) var(--fx));}
 .hero-frame-img, .hero-frame-img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
 .hero-over {position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--pad) 120rem; color: var(--bone); background: linear-gradient(to top, rgba(10, 12, 11, 0.55), rgba(10, 12, 11, 0) 55%); opacity: 0;}
@@ -120,6 +122,21 @@ html:not(.js) .loader {display: none;}
 .stats li {padding-top: 14rem; border-top: 1px solid var(--ink);}
 .stats strong {display: block; font-size: 96rem; line-height: 1; margin-bottom: 14rem;}
 .stats span {opacity: 0.6;}
+
+
+/* ---------- formula (three.js particles) ---------- */
+.formula {position: relative; background: var(--ink); color: var(--bone);}
+.formula-stage {position: relative; height: 100vh; height: 100svh; overflow: hidden; padding: 110rem var(--pad) 0;}
+.formula .sec-head {position: relative; z-index: 2; border-color: var(--line-inv);}
+.formula-count b {font-weight: 500;}
+.formula-canvas {position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;}
+.formula-caps {position: absolute; left: var(--pad); bottom: 70rem; z-index: 2; pointer-events: none;}
+.formula-caps li {position: absolute; left: 0; bottom: 0; width: 900rem; opacity: 0; visibility: hidden;}
+.formula-caps li.is-on {position: relative; opacity: 1; visibility: visible;}
+.formula-caps .mono {display: block; margin-bottom: 20rem; color: #8fd3bd;}
+.formula-caps p {font-size: 120rem; line-height: 0.92;}
+.formula-hint {position: absolute; right: var(--pad); bottom: 74rem; z-index: 2; opacity: 0.55;}
+.formula-fallback .formula-caps li {position: relative; opacity: 1; visibility: visible; margin-top: 40rem;}
 
 /* ---------- lab ---------- */
 .lab {background: var(--ink); color: var(--bone);}
@@ -256,6 +273,12 @@ html:not(.js) .loader {display: none;}
   .stats {grid-template-columns: repeat(2, 1fr); gap: 36rem 16rem;}
   .stats strong {font-size: 80rem;}
 
+  .formula-stage {padding-top: 90rem;}
+  .formula-caps {bottom: 40rem; right: var(--pad);}
+  .formula-caps li {width: 100%;}
+  .formula-caps p {font-size: 58rem;}
+  .formula-hint {display: none;}
+
   .lab-pin {padding: 100rem var(--pad) 120rem;}
   .lab-track {gap: 90rem;}
   .lab-intro-tit {font-size: 100rem;}
@@ -312,3 +335,8 @@ html:not(.js) .loader {display: none;}
 @media (prefers-reduced-motion: reduce) {
   .hero-meta .dot {animation: none;}
 }
+
+/* formula : no WebGL / reduced motion → static captions */
+.formula-fallback .formula-stage {height: auto; padding-bottom: 120rem;}
+.formula-fallback .formula-caps {position: relative; left: auto; bottom: auto; margin-top: 60rem;}
+.formula-fallback .formula-hint {display: none;}

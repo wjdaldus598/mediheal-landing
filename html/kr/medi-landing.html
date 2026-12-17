@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../common/kr/css/fonts.css">
   <link rel="stylesheet" href="../../common/kr/css/common.css">
   <link rel="stylesheet" href="../../common/kr/css/medi.css">
+  <script src="../../common/kr/js/three.min.js" defer></script>
   <script src="../../common/kr/js/gsap.min.js" defer></script>
   <script src="../../common/kr/js/ScrollTrigger.min.js" defer></script>
   <script src="../../common/kr/js/lenis.min.js" defer></script>
@@ -43,9 +44,10 @@
     <a href="#top" class="logo" data-scroll><img src="../../common/kr/images/medi/img-logotype.png" alt="MEDIHEAL"></a>
     <nav class="gnb mono" aria-label="주요 메뉴">
       <a href="#philosophy" data-scroll><i>01</i>Philosophy</a>
-      <a href="#lab" data-scroll><i>02</i>The Lab</a>
-      <a href="#index" data-scroll><i>03</i>Index</a>
-      <a href="#ritual" data-scroll><i>04</i>Ritual</a>
+      <a href="#formula" data-scroll><i>02</i>Formula</a>
+      <a href="#lab" data-scroll><i>03</i>The Lab</a>
+      <a href="#index" data-scroll><i>04</i>Index</a>
+      <a href="#ritual" data-scroll><i>05</i>Ritual</a>
     </nav>
     <p class="clock mono">Seoul <span class="clock-time">00:00:00</span></p>
     <button type="button" class="btn-menu mono" aria-expanded="false" aria-controls="menuPanel"><span>Menu</span></button>
@@ -53,9 +55,10 @@
   <div class="menu-panel" id="menuPanel" aria-hidden="true">
     <nav class="menu-list serif" aria-label="모바일 메뉴">
       <a href="#philosophy" data-scroll><i class="mono">01</i>Philosophy</a>
-      <a href="#lab" data-scroll><i class="mono">02</i><em>The Lab</em></a>
-      <a href="#index" data-scroll><i class="mono">03</i>Index</a>
-      <a href="#ritual" data-scroll><i class="mono">04</i><em>Ritual</em></a>
+      <a href="#formula" data-scroll><i class="mono">02</i><em>Formula</em></a>
+      <a href="#lab" data-scroll><i class="mono">03</i>The Lab</a>
+      <a href="#index" data-scroll><i class="mono">04</i><em>Index</em></a>
+      <a href="#ritual" data-scroll><i class="mono">05</i>Ritual</a>
     </nav>
     <p class="menu-foot mono">Portfolio — Not affiliated with L&amp;P Cosmetic</p>
   </div>
@@ -66,6 +69,7 @@
       <!-- hero -->
       <section class="hero" id="top">
         <div class="hero-stage">
+          <canvas class="hero-gl" aria-hidden="true"></canvas>
           <p class="hero-meta hero-meta--tl mono"><span>(Skin Lab)</span><span>Est. 2009 — Seoul, KR</span></p>
           <p class="hero-meta hero-meta--tr">Clinical sheet-mask care,<br>built around one simple habit.<span class="ko">하루 한 장, 피부가 회복하는 시간</span></p>
 
@@ -111,10 +115,24 @@
         </div>
       </section>
 
-      <!-- 02 lab -->
+      <!-- 02 formula (three.js particles) -->
+      <section class="formula" id="formula">
+        <div class="formula-stage">
+          <canvas class="formula-canvas" aria-hidden="true"></canvas>
+          <div class="sec-head mono"><span>(02)</span><span>Formula</span><span class="rule"></span><span class="formula-count"><b>01</b> / 03</span></div>
+          <ol class="formula-caps">
+            <li class="is-on"><span class="mono">01 — Active</span><p class="serif">It starts with<br><em>a single cell.</em></p><span class="ko">하나의 성분에서 시작합니다.</span></li>
+            <li><span class="mono">02 — Sheet</span><p class="serif">Then it takes<br><em>your shape.</em></p><span class="ko">얼굴에 꼭 맞는 한 장의 시트가 됩니다.</span></li>
+            <li><span class="mono">03 — Ritual</span><p class="serif">And becomes<br><em>a daily ritual.</em></p><span class="ko">그리고 매일의 회복이 됩니다.</span></li>
+          </ol>
+          <p class="formula-hint mono">Move your cursor ↔ particles react</p>
+        </div>
+      </section>
+
+      <!-- 03 lab -->
       <section class="lab" id="lab">
         <div class="lab-pin">
-          <div class="sec-head mono"><span>(02)</span><span>The Lab</span><span class="rule"></span><span class="lab-count"><b>00</b> / 04</span></div>
+          <div class="sec-head mono"><span>(03)</span><span>The Lab</span><span class="rule"></span><span class="lab-count"><b>00</b> / 04</span></div>
           <div class="lab-track">
             <article class="lab-intro">
               <h2 class="lab-intro-tit serif"><span class="ln"><span>Four actives,</span></span><span class="ln"><span><em>one ritual.</em></span></span></h2>
@@ -171,7 +189,7 @@
 
       <!-- 03 index -->
       <section class="index" id="index">
-        <div class="sec-head mono"><span>(03)</span><span>Index</span><span class="rule"></span><span>Signature formulas</span></div>
+        <div class="sec-head mono"><span>(04)</span><span>Index</span><span class="rule"></span><span>Signature formulas</span></div>
         <div class="index-head">
           <h2 class="index-tit serif"><span class="ln"><span>Index<sup class="mono">(<b class="index-num">10</b>)</sup></span></span></h2>
           <div class="index-filter mono" role="group" aria-label="제품 분류">
@@ -199,7 +217,7 @@
 
       <!-- 04 ritual -->
       <section class="ritual" id="ritual">
-        <div class="sec-head mono"><span>(04)</span><span>Ritual</span><span class="rule"></span><span>20 minutes a day</span></div>
+        <div class="sec-head mono"><span>(05)</span><span>Ritual</span><span class="rule"></span><span>20 minutes a day</span></div>
         <div class="ritual-grid">
           <div class="ritual-side">
             <div class="ritual-num serif" aria-hidden="true"><span class="ritual-num-track"><span>01</span><span>02</span><span>03</span><span>04</span></span></div>
@@ -248,7 +266,7 @@
       <div class="foot-grid">
         <div class="foot-col">
           <span class="mono foot-lab">Index</span>
-          <a href="#philosophy" data-scroll>Philosophy</a><a href="#lab" data-scroll>The Lab</a><a href="#index" data-scroll>Index</a><a href="#ritual" data-scroll>Ritual</a>
+          <a href="#philosophy" data-scroll>Philosophy</a><a href="#formula" data-scroll>Formula</a><a href="#lab" data-scroll>The Lab</a><a href="#index" data-scroll>Index</a><a href="#ritual" data-scroll>Ritual</a>
         </div>
         <div class="foot-col">
           <span class="mono foot-lab">Notice</span>
