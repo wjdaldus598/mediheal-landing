@@ -56,6 +56,34 @@
     });
   }
 
+  /* 숫자를 자릿수별 세로 트랙으로 만든다 (0~9 한 바퀴 + 목표 숫자) */
+  function buildOdometer(el) {
+    var num = String(el.dataset.num);
+    var suffix = el.dataset.suffix;
+    el.textContent = "";
+    num.split("").forEach(function (d) {
+      var digit = document.createElement("span");
+      var track = document.createElement("span");
+      digit.className = "digit";
+      digit.setAttribute("aria-hidden", "true");
+      track.className = "digit-track";
+      track.dataset.target = 10 + (+d);
+      for (var k = 0; k < 11 + (+d); k++) {
+        var n = document.createElement("span");
+        n.textContent = k % 10;
+        track.appendChild(n);
+      }
+      digit.appendChild(track);
+      el.appendChild(digit);
+    });
+    if (suffix) {
+      var sm = document.createElement("small");
+      sm.setAttribute("aria-hidden", "true");
+      sm.textContent = suffix;
+      el.appendChild(sm);
+    }
+  }
+
   /* ---------- smooth scroll (Lenis) ---------- */
   function initLenis() {
     if (reduceMotion || typeof Lenis === "undefined") return;
@@ -405,7 +433,7 @@
   /* ---------- scroll motion ----------
     GSAP 3.11 에는 ScrollTrigger.sort() 가 없으므로
     pin 트리거는 페이지 위쪽부터 refreshPriority 를 높게 주어 순서대로 계산되게 한다.
-    (hero 40 > story 30 > ingredient 20 > routine 10 > 나머지 0)
+    (hero 40 > story 35 > value 30 > ingredient 20 > routine 10 > 나머지 0)
   */
   function initMotion() {
     var mm = gsap.matchMedia();
@@ -436,28 +464,72 @@
           .to({}, {duration: 0.4});
       }
 
-      /* 2. story : 단어 하이라이트 */
+      /* 2. story : 양 끝까지 흩어진 작은 단어가 가운데로 모이며 문장이 되고 → 한글 문장 하이라이트 */
       if (c.motion) {
+        var words = gsap.utils.toArray(".spread-word");
+        var spreadX = function (i, el) {
+          var margin = rem(c.isDesk ? 60 : 20);
+          var step = (window.innerWidth - margin * 2) / (words.length - 1);
+          var center = el.parentNode.offsetLeft + el.offsetLeft + el.offsetWidth / 2;
+          return margin + step * i - center;
+        };
+
         gsap.timeline({
-          scrollTrigger: {trigger: ".story-pin", start: "top top", end: "+=150%", pin: true, scrub: 0.6, refreshPriority: 30}
+          defaults: {ease: "none"},
+          scrollTrigger: {trigger: ".story-pin", start: "top top", end: "+=220%", pin: true, scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 35}
         })
-          .from(".story-sec .sec-label", {autoAlpha: 0, y: 30, duration: 0.3})
-          .to(".story-txt .word", {opacity: 1, stagger: 0.1, duration: 0.3, ease: "none"})
-          .to(".story-sec .float-1", {y: -rem(c.isDesk ? 160 : 60), duration: 3}, 0)
-          .to(".story-sec .float-2", {y: -rem(c.isDesk ? 120 : 40), duration: 3}, 0)
-          .to(".story-sec .float-3", {y: -rem(c.isDesk ? 200 : 60), duration: 3}, 0);
+          /* invalidateOnRefresh 와 from() 을 함께 쓰면 새로고침 때 끝값이 흩어진 상태로 기록되므로 fromTo 로 고정 */
+          .fromTo(".story-line", {scaleY: 0}, {scaleY: 1, duration: 0.4}, 0)
+          .fromTo(words, {x: spreadX, scale: 0.18}, {x: 0, scale: 1, duration: 1.2, ease: "power2.inOut"}, 0)
+          .fromTo(".story-pin .inner", {autoAlpha: 0, y: rem(80)}, {autoAlpha: 1, y: 0, duration: 0.4}, 1)
+          .to(".story-txt .word", {opacity: 1, stagger: 0.08, duration: 0.3}, 1.3)
+          .to(".story-sec .float-1", {y: -rem(c.isDesk ? 200 : 60), duration: 3}, 0)
+          .to(".story-sec .float-2", {y: -rem(c.isDesk ? 140 : 40), duration: 3}, 0)
+          .to(".story-sec .float-3", {y: -rem(c.isDesk ? 240 : 60), duration: 3}, 0)
+          .to({}, {duration: 0.3});
 
         gsap.from(".story-sec .float-img", {
           scale: 0, duration: 1.2, ease: "back.out(1.6)", stagger: 0.15,
           scrollTrigger: {trigger: ".story-sec", start: "top 70%"}
         });
-
-        gsap.from(".value-item", {
-          y: 80, autoAlpha: 0, duration: 1, ease: "power3.out", stagger: 0.15,
-          scrollTrigger: {trigger: ".value-list", start: "top 85%"}
-        });
       } else {
         gsap.set(".story-txt .word", {opacity: 1});
+      }
+
+      /* 2-1. value : 전체 화면 이미지 위로 카드가 아래에서 올라와 차례로 쌓인다 */
+      if (c.motion) {
+        var valueSec = document.querySelector(".value-sec");
+        var cards = gsap.utils.toArray(".value-card");
+        var rot = [-5, 4, -2];
+        valueSec.classList.add("is-stack");
+        gsap.set(cards, {yPercent: 160, filter: "brightness(1)", rotate: function (i) { return rot[i] * 3; }});
+
+        var vtl = gsap.timeline({
+          defaults: {ease: "none"},
+          scrollTrigger: {trigger: ".value-sec", start: "top top", end: "+=" + (cards.length * 100) + "%", pin: ".value-stage", scrub: 1, refreshPriority: 30}
+        });
+        vtl.fromTo(".value-bg img", {scale: 1.35}, {scale: 1, duration: cards.length + 0.5}, 0)
+          .from(".value-tit", {autoAlpha: 0, scale: 0.85, duration: 0.6}, 0);
+        cards.forEach(function (card, i) {
+          vtl.to(card, {yPercent: 0, rotate: rot[i], duration: 1, ease: "power2.out"}, i + 0.2);
+          if (i > 0) {
+            vtl.to(cards[i - 1], {scale: 0.9, yPercent: -5, filter: "brightness(0.92)", duration: 1}, i + 0.2);
+          }
+        });
+        vtl.to(".value-tit", {autoAlpha: 0.25, duration: 0.6}, 0.8);
+      }
+
+      /* 2-2. number : 오도미터 */
+      if (c.motion) {
+        gsap.utils.toArray(".number-item").forEach(function (item, i) {
+          var tracks = item.querySelectorAll(".digit-track");
+          gsap.timeline({scrollTrigger: {trigger: ".number-list", start: "top 80%"}})
+            .from(item, {y: rem(60), autoAlpha: 0, duration: 0.9, ease: "power3.out"}, i * 0.12)
+            .to(tracks, {
+              yPercent: function (j, el) { return -100 * (+el.dataset.target) / el.children.length; },
+              duration: 1.8, ease: "power4.out", stagger: 0.12
+            }, i * 0.12 + 0.1);
+        });
       }
 
       /* 3. ingredient */
@@ -547,6 +619,7 @@
 
       return function () {
         document.querySelector(".ingredient-sec").classList.remove("is-horizontal");
+        document.querySelector(".value-sec").classList.remove("is-stack");
       };
     });
   }
@@ -555,6 +628,7 @@
   $(function () {
     splitWords(document.querySelector(".story-txt"));
     document.querySelectorAll(".hero-word .chars").forEach(splitChars);
+    if (!reduceMotion) document.querySelectorAll(".number-sec .num").forEach(buildOdometer);
     initLenis();
     initHeader();
     initCursor();

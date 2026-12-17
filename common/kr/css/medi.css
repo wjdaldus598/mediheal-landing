@@ -118,11 +118,15 @@ html.lenis, html.lenis body {height: auto;}
   100% {transform: translateY(200%);}
 }
 
-/* ---------- story ---------- */
+/* ---------- story (흩어진 단어 → 문장) ---------- */
 .story-sec {position: relative; background-color: var(--medi-cream);}
-.story-sec .story-pin {position: relative; display: flex; align-items: center; height: 100vh; height: 100svh; overflow: hidden;}
-.story-sec .story-pin .inner {position: relative; z-index: 2; width: 1300rem;}
-.story-sec .story-txt {font-family: "Pretendard-SemiBold"; font-size: 64rem; line-height: 1.45; letter-spacing: -0.03em; word-break: keep-all;}
+.story-sec .story-pin {position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; height: 100svh; overflow: hidden;}
+.story-sec .story-line {position: absolute; top: 0; left: 50%; width: 1px; height: 18vh; background-color: var(--medi-ink); opacity: 0.35; transform-origin: center top;}
+.story-sec .spread-line {position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.26em; margin-bottom: 90rem; font-family: "Pretendard-Bold"; font-size: 96rem; line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap;}
+.story-sec .spread-word {display: inline-block; will-change: transform;}
+.story-sec .spread-word em {font-family: "Pretendard-ExtraLight"; font-style: italic; color: var(--medi-main);}
+.story-sec .story-pin .inner {position: relative; z-index: 2; width: 1100rem; text-align: center;}
+.story-sec .story-txt {font-family: "Pretendard-SemiBold"; font-size: 40rem; line-height: 1.6; letter-spacing: -0.03em; word-break: keep-all;}
 .story-sec .story-txt strong {font-family: "Pretendard-Bold"; color: var(--medi-main);}
 .story-sec .story-txt .word {display: inline-block; opacity: 0.15;}
 .story-sec .story-float {position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;}
@@ -132,12 +136,41 @@ html.lenis, html.lenis body {height: auto;}
 .story-sec .float-2 {bottom: 6%; right: 9%; width: 150rem; height: 150rem;}
 .story-sec .float-3 {bottom: 14%; left: 6%; width: 120rem; height: 120rem;}
 
-.value-area {padding: 0 0 200rem;}
-.value-list {display: grid; grid-template-columns: repeat(3, 1fr); gap: 40rem;}
-.value-item {padding-top: 40rem; border-top: 1px solid var(--medi-ink);}
-.value-item .num {display: block; margin-bottom: 60rem; color: var(--medi-main);}
-.value-item .tit {display: block; margin-bottom: 16rem;}
-.value-item .txt {color: #5b6461; word-break: keep-all;}
+/* ---------- value (카드 스택) ---------- */
+/* 기본 : 세로 나열 / .is-stack : 전체 화면 위로 카드가 쌓이는 연출 */
+.value-sec {position: relative; color: #fff; background-color: #0c2523;}
+.value-sec .value-stage {position: relative; overflow: hidden; padding: 160rem 0;}
+.value-sec .value-bg {position: absolute; top: 0; right: 0; bottom: 0; left: 0;}
+.value-sec .value-bg img {width: 100%; height: 100%; object-fit: cover;}
+.value-sec .value-bg::after {position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(160deg, rgba(11, 92, 99, 0.78), rgba(4, 30, 33, 0.9)); content: "";}
+.value-sec .value-tit {position: relative; z-index: 1; margin-bottom: 80rem; font-family: "Pretendard-Bold"; font-size: 200rem; line-height: 0.95; letter-spacing: -0.05em; text-align: center;}
+.value-sec .value-tit span {display: block; margin-bottom: 30rem; letter-spacing: 0.24em; color: #bfe8df;}
+.value-sec .value-cards {position: relative; z-index: 2; display: flex; justify-content: center; gap: 30rem;}
+.value-card {display: flex; flex-direction: column; width: 460rem; padding: 26rem 26rem 34rem; border-radius: 24rem; color: var(--medi-ink); background-color: #fff; box-shadow: 0 40rem 80rem rgba(0, 0, 0, 0.25); will-change: transform;}
+.value-card .card-head {display: flex; justify-content: space-between; letter-spacing: 0.08em; color: var(--medi-main);}
+.value-card .card-img {overflow: hidden; height: 300rem; margin: 22rem 0 30rem; border-radius: 14rem;}
+.value-card .card-img img {width: 100%; height: 100%; object-fit: cover;}
+.value-card .card-tit {display: block; margin-bottom: 12rem; word-break: keep-all;}
+.value-card .card-txt {color: #5b6461; word-break: keep-all;}
+.value-sec.is-stack .value-stage {display: flex; align-items: center; justify-content: center; height: 100vh; height: 100svh; padding: 0;}
+.value-sec.is-stack .value-tit {position: absolute; top: 50%; left: 0; width: 100%; margin: 0; transform: translateY(-50%);}
+.value-sec.is-stack .value-cards {display: block; width: 480rem; height: 620rem;}
+.value-sec.is-stack .value-card {position: absolute; top: 0; left: 0; width: 100%; height: 100%;}
+.value-sec.is-stack .value-card .card-img {flex: 1; height: auto;}
+
+/* ---------- number (오도미터) ---------- */
+.number-sec {padding: 200rem 0; background-color: #fff;}
+.number-sec .number-list {display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80rem; border-top: 1px solid var(--medi-ink);}
+.number-sec .number-item {padding: 40rem 30rem 0;}
+.number-sec .number-item:first-child {padding-left: 0;}
+.number-sec .number-item + .number-item {border-left: 1px solid var(--medi-line);}
+.number-sec .num {display: flex; align-items: flex-end; overflow: hidden; height: 1.2em; font-family: "Pretendard-Bold"; font-size: 120rem; font-weight: normal; line-height: 1.2; letter-spacing: -0.04em; color: var(--medi-main);}
+.number-sec .num .digit {overflow: hidden; display: inline-block; height: 1.2em;}
+.number-sec .num .digit-track {display: flex; flex-direction: column;}
+.number-sec .num .digit-track span {display: block; height: 1.2em;}
+.number-sec .num small {margin: 0 0 0.18em 0.12em; font-size: 0.3em; line-height: 1; letter-spacing: 0; color: var(--medi-ink);}
+.number-sec .label {display: block; margin: 24rem 0 8rem;}
+.number-sec .txt {color: #6b7471; word-break: keep-all;}
 
 /* ---------- ingredient ---------- */
 /* 기본 : 세로 스택 (JS 미동작·모션 줄이기 대응) / .is-horizontal : 데스크톱 가로 스크롤 */
@@ -281,13 +314,24 @@ html.lenis, html.lenis body {height: auto;}
   .hero-expand .expand-img img {object-position: 22% center;}
 
   .story-sec .story-pin .inner {width: calc(100% - 48rem);}
-  .story-sec .story-txt {font-size: 40rem;}
+  .story-sec .spread-line {margin-bottom: 50rem; font-size: 64rem; white-space: normal;}
+  .story-sec .story-txt {font-size: 28rem;}
   .story-sec .float-1 {top: 12%; right: 6%; width: 120rem; height: 120rem;}
   .story-sec .float-2 {bottom: 4%; right: 8%; width: 90rem; height: 90rem;}
   .story-sec .float-3 {bottom: 6%; left: 6%; width: 70rem; height: 70rem;}
-  .value-area {padding-bottom: 120rem;}
-  .value-list {grid-template-columns: 1fr; gap: 50rem;}
-  .value-item .num {margin-bottom: 24rem;}
+
+  .value-sec .value-stage {padding: 120rem 24rem;}
+  .value-sec .value-tit {margin-bottom: 50rem; font-size: 100rem;}
+  .value-sec .value-cards {flex-direction: column; align-items: center; gap: 24rem;}
+  .value-card {width: 100%; max-width: 420rem;}
+  .value-card .card-img {height: 220rem;}
+  .value-sec.is-stack .value-stage {padding: 0;}
+  .value-sec.is-stack .value-cards {width: 340rem; height: 480rem;}
+
+  .number-sec {padding: 120rem 0;}
+  .number-sec .number-list {grid-template-columns: repeat(2, 1fr); row-gap: 50rem; margin-top: 50rem;}
+  .number-sec .number-item:nth-child(odd) {padding-left: 0; border-left: 0;}
+  .number-sec .num {font-size: 72rem;}
 
   .ingredient-sec .ingredient-head {padding: 120rem 0 60rem;}
   .ingredient-panel {flex-direction: column; align-items: flex-start; justify-content: center; gap: 50rem; min-height: 0; padding: 100rem 24rem;}
@@ -322,7 +366,12 @@ html.lenis, html.lenis body {height: auto;}
   .hero-copy {font-size: 18rem;}
   .hero-expand .expand-tit {font-size: 40rem;}
   .hero-sec .scroll-down {display: none;}
-  .story-sec .story-txt {font-size: 28rem;}
+  .story-sec .spread-line {font-size: 44rem;}
+  .story-sec .story-txt {font-size: 21rem;}
+  .value-sec .value-tit {font-size: 72rem;}
+  .value-sec.is-stack .value-cards {width: 300rem; height: 440rem;}
+  .value-card .card-img {height: 180rem;}
+  .number-sec .num {font-size: 60rem;}
   .ingredient-panel .panel-tit {font-size: 38rem;}
   .ingredient-panel .panel-product {width: 200rem;}
   .routine-sec .routine-visual {height: 300rem;}
