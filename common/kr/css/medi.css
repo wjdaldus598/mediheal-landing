@@ -339,3 +339,15 @@ html:not(.js) .loader {display: none;}
 .formula-fallback .formula-stage {height: auto; padding-bottom: 120rem; background: var(--ink); color: var(--bone);}
 .formula-fallback .formula-caps {position: relative; left: auto; bottom: auto; margin-top: 60rem;}
 .formula-fallback .formula-hint {display: none;}
+
+/* footer : about this project (portfolio / GEO summary) */
+.foot-about {display: grid; grid-template-columns: 1fr 2.8fr; gap: 0 48rem; padding: 20rem 0 60rem; border-top: 1px solid var(--line-inv);}
+.foot-about .foot-lab {grid-row: span 2;}
+.foot-about p {max-width: 980rem; font-family: "Pretendard-Regular", sans-serif; font-size: 20rem; line-height: 1.7; opacity: 0.85;}
+.foot-about p strong {font-family: "Pretendard-Bold", sans-serif;}
+.foot-about a {text-decoration: underline; text-underline-offset: 3px;}
+.foot-about .foot-stack {margin-top: 18rem; font-family: "Geist Mono", monospace; font-size: 12rem; opacity: 0.55;}
+@media screen and (max-width: 1024px) {
+  .foot-about {grid-template-columns: 1fr;}
+  .foot-about p {font-size: 15rem;}
+}

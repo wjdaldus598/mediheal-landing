@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wjdaldus598.github.io/mediheal-landing/sitemap.xml

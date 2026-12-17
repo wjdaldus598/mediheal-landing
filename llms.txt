@@ -1,0 +1,26 @@
+# MEDIHEAL Brand Landing Redesign (Unofficial Portfolio)
+
+> 스킨케어 브랜드 MEDIHEAL을 주제로 한 비공식 브랜드 랜딩 리디자인입니다. 웹 퍼블리셔 wjdaldus598의 개인 포트폴리오이며, 공식 MEDIHEAL 사이트가 아니고 상업적 목적이 없습니다. 공식 사이트는 https://mediheal.com 입니다.
+
+## Page
+- [MEDIHEAL 브랜드 랜딩 리디자인](https://wjdaldus598.github.io/mediheal-landing/html/kr/medi-landing.html): 에디토리얼 타이포그래피, GSAP ScrollTrigger 스크롤 인터랙션, Three.js 파티클 모핑을 반응형으로 구현한 한 페이지 랜딩
+
+## What it demonstrates
+- Editorial layout: Instrument Serif 디스플레이 + Geist 본문 + Geist Mono 라벨, 비대칭 그리드, 2색(본 화이트/잉크) 팔레트
+- Scroll interaction: GSAP ScrollTrigger pin/scrub, 가로 스크롤 섹션, 라인 리빌, 스크롤 속도 연동 마퀴, Lenis 스무스 스크롤
+- WebGL: Three.js 파티클 14,000개가 사진 → 구 → 시트 마스크 → MEDIHEAL 워드마크로 모핑, 커서 반응
+- Interaction details: 커서 이미지 트레일, 제품 목록 호버 이미지 팔로워, 자석 버튼, 커스텀 커서
+- Accessibility: 시맨틱 마크업, prefers-reduced-motion 대응, WebGL 미지원 시 정적 대체 화면
+
+## Sections
+1. Hero — Medi | heal 워드마크 사이 이미지가 전체 화면으로 확장
+2. Philosophy — 브랜드 철학 문장(단어 단위 하이라이트)
+3. Formula — Three.js 파티클 모핑 (자연 → 성분 → 시트 → 리추얼)
+4. The Lab — 마데카소사이드, 티트리, 콜라겐, 로즈 PDRN 4가지 성분
+5. Index — 대표 제품 10종 목록과 카테고리 필터
+6. Ritual — 하루 20분 마스크 루틴 4단계
+
+## Credits
+- Author: wjdaldus598 (https://github.com/wjdaldus598)
+- Source code: https://github.com/wjdaldus598/mediheal-landing
+- MEDIHEAL 로고와 제품 이미지의 저작권·상표권은 (주)엘앤피코스메틱에 있습니다. 무드 사진은 Unsplash License.
