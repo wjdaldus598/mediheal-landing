@@ -14,7 +14,7 @@
   <script src="../../common/kr/js/jquery-3.7.1.min.js"></script>
   <script src="../../common/kr/js/swiper.min.js"></script>
   <script src="../../common/kr/js/gsap.min.js"></script>
-  <script src="../../common/kr/js/ScrollToPlugin.min.js"></script>
+  <script src="../../common/kr/js/lenis.min.js"></script>
   <script src="../../common/kr/js/ScrollTrigger.min.js"></script>
   <script src="../../common/kr/js/medi.js" defer></script>
 </head>
@@ -28,10 +28,18 @@
   <div class="medi-loader" aria-hidden="true">
     <div class="loader-inner">
       <img class="loader-logo" src="../../common/kr/images/medi/img-logotype.png" alt="">
-      <span class="loader-bar"><i></i></span>
+      <span class="loader-count"><b>0</b>%</span>
     </div>
+    <span class="loader-bar"><i></i></span>
   </div>
   <!-- // intro loader -->
+
+  <!-- custom cursor -->
+  <div class="medi-cursor is-hidden" aria-hidden="true">
+    <span class="cursor-ring"><em class="cursor-txt"></em></span>
+    <span class="cursor-dot"></span>
+  </div>
+  <!-- // custom cursor -->
 
   <div id="wrap" class="medi-wrap">
     <!-- header -->
@@ -54,27 +62,44 @@
     <!-- // header -->
 
     <main id="contents">
-      <!-- visual sec -->
-      <section class="visual-sec" id="mediVisual">
-        <div class="visual-frame">
-          <div class="visual-img">
-            <img src="../../common/kr/images/medi/mood/img-mood-model-main.jpg" alt="">
-          </div>
-        </div>
-        <div class="visual-txt">
-          <p class="eyebrow f-b4-m"><span class="split">Since 2009, Healing Your Skin</span></p>
-          <h2 class="visual-tit">
-            <span class="line"><span class="split">Skin First,</span></span>
-            <span class="line"><span class="split">Heal <em>Daily.</em></span></span>
+      <!-- hero sec -->
+      <section class="hero-sec" id="mediVisual">
+        <div class="hero-stage">
+          <canvas class="hero-canvas" aria-hidden="true"></canvas>
+          <span class="hero-noise" aria-hidden="true"></span>
+
+          <h2 class="hero-tit">
+            <span class="hero-word word-medi"><span class="chars">MEDI</span></span>
+            <span class="hero-word word-heal"><span class="chars">HEAL</span></span>
+            <span class="blind">MEDIHEAL, Skin First Heal Daily</span>
           </h2>
-          <p class="visual-desc f-b2-r"><span class="split">매일 붙이는 한 장으로 시작하는 피부 회복 루틴.<br>메디힐이 당신의 피부 본연의 힘을 깨웁니다.</span></p>
+          <p class="hero-cap cap-medi f-h2">피부 본연의 힘을 위한</p>
+          <p class="hero-cap cap-heal f-h2">데일리 힐링 솔루션</p>
+
+          <div class="hero-obj" aria-hidden="true">
+            <span class="obj-glow"></span>
+            <span class="obj obj-back"><img src="../../common/kr/images/medi/product/img-product-pdrn-mask.png" alt=""></span>
+            <span class="obj obj-sub"><img src="../../common/kr/images/medi/product/img-product-teatree-pad.jpg" alt=""></span>
+            <span class="obj obj-main"><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></span>
+          </div>
+
+          <p class="hero-copy f-b1-r">Skin First,<br>Heal Daily.</p>
+
+          <div class="hero-expand">
+            <div class="expand-img"><img src="../../common/kr/images/medi/mood/img-mood-model-main.jpg" alt=""></div>
+            <div class="expand-txt">
+              <p class="expand-eyebrow f-b4-b">SINCE 2009, HEALING YOUR SKIN</p>
+              <p class="expand-tit"><span class="line"><span>매일 한 장,</span></span><span class="line"><span>피부가 회복하는 시간</span></span></p>
+            </div>
+          </div>
+
+          <a class="scroll-down magnetic" href="#mediStory" data-cursor="scroll"><span class="f-d2-b">SCROLL</span><i></i></a>
         </div>
-        <a class="scroll-down" href="#mediStory"><span class="f-d2-b">SCROLL</span><i></i></a>
       </section>
-      <!-- // visual sec -->
+      <!-- // hero sec -->
 
       <!-- story sec -->
-      <section class="story-sec" id="mediStory">
+      <section class="story-sec" id="mediStory" data-header="light">
         <div class="story-pin">
           <div class="inner">
             <p class="sec-label f-b4-b">BRAND STORY</p>
@@ -164,7 +189,7 @@
       <!-- // ingredient sec -->
 
       <!-- product sec -->
-      <section class="product-sec" id="mediProduct">
+      <section class="product-sec" id="mediProduct" data-header="light">
         <div class="inner">
           <div class="product-head">
             <div>
@@ -179,7 +204,7 @@
             </div>
           </div>
         </div>
-        <div class="product-slider swiper">
+        <div class="product-slider swiper" data-cursor="drag">
           <ul class="swiper-wrapper">
             <li class="swiper-slide product-item" data-cate="mask">
               <div class="img"><img src="../../common/kr/images/medi/product/img-product-madeca-mask.jpg" alt=""></div>
@@ -254,7 +279,7 @@
       <!-- // product sec -->
 
       <!-- routine sec -->
-      <section class="routine-sec" id="mediRoutine">
+      <section class="routine-sec" id="mediRoutine" data-header="light">
         <div class="routine-wrap inner">
           <div class="routine-visual">
             <div class="routine-img is-on" data-step="0"><img src="../../common/kr/images/medi/mood/img-mood-model-care.jpg" alt=""></div>
@@ -298,7 +323,7 @@
         <div class="outro-bg"><img src="../../common/kr/images/medi/mood/img-mood-droplet.jpg" alt=""></div>
         <div class="outro-txt">
           <p class="outro-tit"><span class="line"><span>Heal your skin,</span></span><span class="line"><span>every single day.</span></span></p>
-          <a class="btn-outline f-b3-b" href="https://mediheal.com/" target="_blank" rel="noopener" title="새 창 열림">공식 사이트 바로가기</a>
+          <a class="btn-outline magnetic f-b3-b" href="https://mediheal.com/" target="_blank" rel="noopener" title="새 창 열림">공식 사이트 바로가기</a>
         </div>
         <div class="marquee" aria-hidden="true">
           <div class="marquee-track">
