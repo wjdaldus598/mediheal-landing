@@ -356,60 +356,72 @@
     });
   }
 
-  /* ---------- formula : particle morph (cell → sheet mask → wordmark) ---------- */
+  /* ---------- formula : particle morph (photo → cell → sheet mask → wordmark) ---------- */
   var FORM_VS = [
     'uniform float uP;',
     'uniform float uTime;',
     'uniform float uSize;',
+    'uniform float uImgSize;',
     'uniform float uDpr;',
     'uniform float uMouseStr;',
+    'uniform float uVel;',
     'uniform vec2 uMouse;',
+    'attribute vec3 aA;',
     'attribute vec3 aB;',
     'attribute vec3 aC;',
+    'attribute vec3 aCol;',
+    'attribute vec3 aPal;',
     'attribute vec4 aR;',
+    'varying vec3 vCol;',
     'varying float vA;',
-    'varying float vAcc;',
+    'varying float vImg;',
     'float ease(float t) { return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0; }',
     'void main() {',
-    '  float p1 = ease(clamp((uP - aR.x * 0.3) / 0.7, 0.0, 1.0));',
-    '  float p2 = ease(clamp((uP - 1.0 - aR.y * 0.3) / 0.7, 0.0, 1.0));',
-    '  vec3 pos = mix(position, aB, p1);',
+    '  float p0 = ease(clamp((uP - aR.x * 0.35) / 0.65, 0.0, 1.0));',
+    '  float p1 = ease(clamp((uP - 1.0 - aR.y * 0.3) / 0.7, 0.0, 1.0));',
+    '  float p2 = ease(clamp((uP - 2.0 - aR.z * 0.3) / 0.7, 0.0, 1.0));',
+    '  vec3 pos = mix(position, aA, p0);',
+    '  pos = mix(pos, aB, p1);',
     '  pos = mix(pos, aC, p2);',
-    '  float tr = sin(p1 * 3.14159) + sin(p2 * 3.14159);',
+    '  float tr = sin(p0 * 3.14159) * 1.4 + sin(p1 * 3.14159) + sin(p2 * 3.14159);',
     '  vec3 sw = vec3(sin(aR.z * 40.0 + uTime * 0.8), cos(aR.w * 40.0 + uTime * 0.9), sin((aR.x + aR.y) * 30.0 + uTime * 0.7));',
-    '  pos += sw * tr * (0.5 + aR.z * 0.9);',
-    '  pos += sw * 0.02;',
-    '  pos += position * sin(uTime * 1.3 + aR.x * 6.28) * 0.015 * (1.0 - p1);',
+    '  pos += sw * tr * (0.45 + aR.z * 1.1);',
+    '  pos += sw * (0.015 + abs(uVel) * 0.35) * p0;',
+    '  pos += aA * sin(uTime * 1.3 + aR.x * 6.28) * 0.015 * p0 * (1.0 - p1);',
     '  pos.z += sin(pos.y * 1.8 + uTime * 1.4) * 0.08 * p1 * (1.0 - p2);',
+    '  pos.z += sin(pos.x * 2.2 + uTime * 1.1) * 0.06 * (1.0 - p0);',
     '  vec4 world = modelMatrix * vec4(pos, 1.0);',
     '  vec2 d = world.xy - uMouse;',
-    '  float f = smoothstep(1.5, 0.0, length(d)) * uMouseStr;',
-    '  world.xy += normalize(d + 1e-4) * f * 0.8;',
-    '  world.z += f * 0.8;',
+    '  float f = smoothstep(1.3, 0.0, length(d)) * uMouseStr;',
+    '  world.xy += normalize(d + 1e-4) * f * 0.75;',
+    '  world.z += f * 1.2;',
     '  vec4 mv = viewMatrix * world;',
     '  gl_Position = projectionMatrix * mv;',
-    '  gl_PointSize = uSize * uDpr * (0.45 + aR.w) * (10.0 / -mv.z) * (1.0 + f * 0.8);',
-    '  vA = (0.35 + aR.z * 0.65) * (0.8 + f);',
-    '  vAcc = step(0.88, aR.y);',
+    '  float sz = mix(uImgSize, uSize * (0.45 + aR.w * 1.1), p0);',
+    '  gl_PointSize = sz * uDpr * (10.0 / -mv.z) * (1.0 + f * 1.2);',
+    '  vCol = mix(aCol, aPal, p0) + f * 0.25;',
+    '  vA = mix(1.0, 0.35 + aR.z * 0.65, p0) * (0.85 + f * 0.6);',
+    '  vImg = 1.0 - p0;',
     '}'
   ].join('\n');
 
   var FORM_FS = [
     'precision highp float;',
+    'varying vec3 vCol;',
     'varying float vA;',
-    'varying float vAcc;',
+    'varying float vImg;',
     'void main() {',
     '  float d = length(gl_PointCoord - 0.5);',
     '  if (d > 0.5) discard;',
-    '  float a = smoothstep(0.5, 0.05, d) * vA;',
-    '  vec3 c = mix(vec3(0.93, 0.91, 0.87), vec3(0.37, 0.83, 0.68), vAcc);',
-    '  gl_FragColor = vec4(c, a);',
+    '  float core = smoothstep(0.5, mix(0.05, 0.38, vImg), d);',
+    '  float glow = smoothstep(0.5, 0.0, d) * 0.5 * (1.0 - vImg);',
+    '  gl_FragColor = vec4(vCol + glow * 0.4, (core + glow) * vA);',
     '}'
   ].join('\n');
 
   var formulaStep = 0;
   function updateFormulaCaps(p) {
-    var s = p < 0.5 ? 0 : p < 1.5 ? 1 : 2;
+    var s = p < 0.5 ? 0 : p < 1.5 ? 1 : p < 2.5 ? 2 : 3;
     if (s === formulaStep) return;
     var caps = $$('.formula-caps li');
     var prev = caps[formulaStep], cur = caps[s];
@@ -430,12 +442,11 @@
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.font = '330px "Instrument Serif", serif';
     if (mob) {
-      ctx.font = '330px "Instrument Serif", serif';
       ctx.fillText('MEDI', tw / 2, th * 0.27);
       ctx.fillText('HEAL', tw / 2, th * 0.75);
     } else {
-      ctx.font = '330px "Instrument Serif", serif';
       ctx.fillText('MEDIHEAL', tw / 2, th / 2);
     }
     var data = ctx.getImageData(0, 0, tw, th).data, pts = [];
@@ -454,8 +465,24 @@
       canvas.style.display = 'none';
       return;
     }
+    var img = new Image();
+    img.onload = function () { buildFormula(sec, stage, canvas, img); };
+    img.src = canvas.getAttribute('data-src');
+  }
+
+  function buildFormula(sec, stage, canvas, img) {
     var mob = window.innerWidth <= 1024;
-    var N = mob ? 7000 : 14000;
+    // photo grid
+    var cols = mob ? 112 : 176;
+    var rows = Math.round(cols * img.naturalHeight / img.naturalWidth);
+    var N = cols * rows;
+    var pc = document.createElement('canvas');
+    pc.width = cols; pc.height = rows;
+    var pctx = pc.getContext('2d');
+    pctx.drawImage(img, 0, 0, cols, rows);
+    var px = pctx.getImageData(0, 0, cols, rows).data;
+    var Wi = mob ? 4.2 : 5.2, Hi = Wi * rows / cols;
+
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false });
     var dpr = Math.min(window.devicePixelRatio, 2);
     renderer.setPixelRatio(dpr);
@@ -464,10 +491,23 @@
     var group = new THREE.Group();
     scene.add(group);
 
-    var A = new Float32Array(N * 3), B = new Float32Array(N * 3), C = new Float32Array(N * 3), R = new Float32Array(N * 4);
+    var P = new Float32Array(N * 3), A = new Float32Array(N * 3), B = new Float32Array(N * 3), C = new Float32Array(N * 3);
+    var COL = new Float32Array(N * 3), PAL = new Float32Array(N * 3), R = new Float32Array(N * 4);
     var rnd = Math.random, i, k;
-    // A : cell (sphere shell + core)
+    var palette = [[0.93, 0.91, 0.87], [0.93, 0.91, 0.87], [0.93, 0.91, 0.87], [0.37, 0.83, 0.68], [0.56, 0.83, 0.74], [0.18, 0.56, 0.45]];
+
     for (i = 0; i < N; i++) {
+      var cx = i % cols, cy = Math.floor(i / cols);
+      // P : photo
+      P[i * 3] = (cx / (cols - 1) - 0.5) * Wi;
+      P[i * 3 + 1] = -(cy / (rows - 1) - 0.5) * Hi;
+      P[i * 3 + 2] = 0;
+      COL[i * 3] = px[i * 4] / 255;
+      COL[i * 3 + 1] = px[i * 4 + 1] / 255;
+      COL[i * 3 + 2] = px[i * 4 + 2] / 255;
+      var pal = palette[Math.floor(rnd() * palette.length)];
+      PAL[i * 3] = pal[0]; PAL[i * 3 + 1] = pal[1]; PAL[i * 3 + 2] = pal[2];
+      // A : cell
       var shell = rnd() < 0.78;
       var th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1);
       var r = shell ? 1.9 + (rnd() - 0.5) * 0.08 : 1.9 * Math.cbrt(rnd());
@@ -475,7 +515,7 @@
       A[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
       A[i * 3 + 2] = r * Math.cos(ph);
     }
-    // B : sheet mask (face oval with eye / mouth cut-outs, curved)
+    // B : sheet mask
     for (i = 0; i < N;) {
       var x = (rnd() * 2 - 1) * 1.6, y = rnd() * 4.15 - 2.1, yn = y / 2.05;
       if (Math.abs(yn) > 1) continue;
@@ -503,41 +543,48 @@
     for (i = 0; i < N * 4; i++) R[i] = rnd();
 
     var geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(A, 3));
+    geo.setAttribute('position', new THREE.BufferAttribute(P, 3));
+    geo.setAttribute('aA', new THREE.BufferAttribute(A, 3));
     geo.setAttribute('aB', new THREE.BufferAttribute(B, 3));
     geo.setAttribute('aC', new THREE.BufferAttribute(C, 3));
+    geo.setAttribute('aCol', new THREE.BufferAttribute(COL, 3));
+    geo.setAttribute('aPal', new THREE.BufferAttribute(PAL, 3));
     geo.setAttribute('aR', new THREE.BufferAttribute(R, 4));
     var u = {
-      uP: { value: 0 }, uTime: { value: 0 }, uSize: { value: 3 }, uDpr: { value: dpr },
-      uMouseStr: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }
+      uP: { value: 0 }, uTime: { value: 0 }, uSize: { value: 3 }, uImgSize: { value: 3 }, uDpr: { value: dpr },
+      uMouseStr: { value: 0 }, uVel: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }
     };
     var points = new THREE.Points(geo, new THREE.ShaderMaterial({
       uniforms: u, vertexShader: FORM_VS, fragmentShader: FORM_FS,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+      transparent: true, depthWrite: false, depthTest: false
     }));
     points.frustumCulled = false;
     group.add(points);
 
     var tanH = Math.tan(THREE.MathUtils.degToRad(35 / 2));
-    var hx = 1, hy = 1;
+    var hx = 1, hy = 1, H = 1;
     function size() {
-      var w = stage.clientWidth, h = stage.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
+      var w = stage.clientWidth;
+      H = stage.clientHeight;
+      renderer.setSize(w, H, false);
+      camera.aspect = w / H;
       camera.position.z = Math.max(6 / (2 * tanH), (Wt + 1.4) / (2 * tanH * camera.aspect));
       camera.updateProjectionMatrix();
       hy = camera.position.z * tanH; hx = hy * camera.aspect;
       group.position.y = mob ? hy * 0.12 : 0.25;
-      u.uSize.value = (mob ? 2.6 : 3.2) * Math.pow(camera.position.z / 10, 0.8);
+      var pxPerUnit = H / (2 * hy);
+      // photo points slightly overlap so the image reads as solid
+      u.uImgSize.value = (Wi / cols) * pxPerUnit * 1.35 * (camera.position.z / 10);
+      u.uSize.value = (mob ? 2.8 : 3.4) * Math.pow(camera.position.z / 10, 0.8);
     }
     size();
     window.addEventListener('resize', size);
 
-    var m = { x: 0, y: 0, tx: 0, ty: 0, on: false }, str = 0;
+    var m = { x: 0, y: 0, tx: 0, ty: 0, on: false }, str = 0, vel = 0;
     stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      m.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      m.ty = -(((e.clientY - r.top) / r.height) * 2 - 1);
+      var rc = stage.getBoundingClientRect();
+      m.tx = ((e.clientX - rc.left) / rc.width) * 2 - 1;
+      m.ty = -(((e.clientY - rc.top) / rc.height) * 2 - 1);
       m.on = true;
     });
     stage.addEventListener('pointerleave', function () { m.on = false; });
@@ -549,13 +596,19 @@
       m.x += (m.tx - m.x) * 0.08;
       m.y += (m.ty - m.y) * 0.08;
       str += ((m.on ? 1 : 0) - str) * 0.05;
+      var v = lenis ? lenis.velocity : 0;
+      vel += (clamp(-1, 1, v / 50) - vel) * 0.1;
       smoothP += (formulaState.p - smoothP) * 0.12;
-      var text = clamp(0, 1, smoothP - 1);
-      group.rotation.y = (Math.sin(time * 0.35) * 0.45 + m.x * 0.4) * (1 - text) + m.x * 0.08 * text;
-      group.rotation.x = (-m.y * 0.25) * (1 - text) - m.y * 0.05 * text;
-      group.rotation.z = time * 0.05 * (1 - Math.min(1, smoothP));
+      var free = clamp(0, 1, smoothP) * (1 - clamp(0, 1, smoothP - 2));
+      var text = clamp(0, 1, smoothP - 2);
+      var cell = 1 - Math.min(1, Math.abs(smoothP - 1));
+      group.rotation.y = Math.sin(time * 0.35) * 0.45 * free + m.x * (0.18 + 0.25 * free);
+      group.rotation.x = -m.y * (0.12 + 0.15 * free) - 0.0 * text;
+      group.rotation.z = Math.sin(time * 0.4) * 0.25 * cell;
+      group.position.x = mob ? 0 : 1.1 * (1 - clamp(0, 1, smoothP));
       u.uP.value = smoothP;
       u.uTime.value = time;
+      u.uVel.value = vel;
       u.uMouseStr.value = str;
       u.uMouse.value.set(m.x * hx, m.y * hy);
       renderer.render(scene, camera);
@@ -622,18 +675,23 @@
         scrollTrigger: { trigger: '.stats', start: 'top 85%' }
       });
 
-      /* formula : pinned particle morph */
+      /* formula : pinned particle morph (bone → ink) */
       gsap.timeline({
         scrollTrigger: {
-          trigger: '.formula', start: 'top top', end: desk ? '+=320%' : '+=260%', pin: true, scrub: 1,
+          trigger: '.formula', start: 'top top', end: desk ? '+=460%' : '+=380%', pin: true, scrub: 1,
           onUpdate: function () { updateFormulaCaps(formulaState.p); }
         }
       })
         .fromTo(formulaState, { p: 0 }, { p: 0, duration: 0.35 })
         .to(formulaState, { p: 1, duration: 1, ease: 'none' })
-        .to(formulaState, { p: 1, duration: 0.45 })
+        .fromTo('.formula-stage', { backgroundColor: '#ebe8e1', color: '#111110' }, { backgroundColor: '#111110', color: '#ebe8e1', duration: 0.7, ease: 'power1.inOut' }, 0.45)
+        .fromTo('.formula-glow', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8 }, 0.6)
+        .to(formulaState, { p: 1, duration: 0.35 })
         .to(formulaState, { p: 2, duration: 1, ease: 'none' })
-        .to(formulaState, { p: 2, duration: 0.45 });
+        .to(formulaState, { p: 2, duration: 0.35 })
+        .to(formulaState, { p: 3, duration: 1, ease: 'none' })
+        .to('.formula-glow', { scale: 1.6, opacity: 0.6, duration: 1 }, '<')
+        .to(formulaState, { p: 3, duration: 0.45 });
 
       /* lab */
       var lab = $('.lab');
