@@ -44,6 +44,13 @@
     });
   }
 
+  /* <br> 기준 줄 분리 (줄 단위 마스크 리빌용) */
+  function splitLines(el) {
+    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(function (l) {
+      return '<span class="line"><span>' + l.trim() + "</span></span>";
+    }).join("");
+  }
+
   /* 글자 분리 */
   function splitChars(el) {
     var txt = el.textContent;
@@ -430,6 +437,49 @@
     });
   }
 
+  /* ---------- product 3D tilt ---------- */
+  function initProductTilt() {
+    if (!finePointer || reduceMotion) return;
+    $(".product-item").each(function () {
+      var item = this;
+      $(item).on("mousemove", function (e) {
+        var r = item.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(item, {rotationY: px * 14, rotationX: -py * 14, transformPerspective: 900, duration: 0.5, ease: "power2.out"});
+      }).on("mouseleave", function () {
+        gsap.to(item, {rotationY: 0, rotationX: 0, duration: 0.8, ease: "elastic.out(1, 0.5)"});
+      });
+    });
+  }
+
+  /* ---------- 스크롤 속도에 반응하는 마키 ---------- */
+  function initMarquee() {
+    if (!lenis) return;
+    var $mq = $(".outro-sec .marquee").addClass("is-js");
+    var track = $mq.find(".marquee-track")[0];
+    var x = 0, skew = 0, running = false;
+
+    function tick() {
+      var v = lenis.velocity || 0;
+      var half = track.scrollWidth / 2;
+      x -= 1 + Math.min(Math.abs(v), 60) * 0.35;
+      if (x <= -half) x += half;
+      skew += (gsap.utils.clamp(-14, 14, v * 0.5) - skew) * 0.1;
+      gsap.set(track, {x: x, skewX: skew});
+    }
+
+    ScrollTrigger.create({
+      trigger: ".outro-sec",
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: function (self) {
+        if (self.isActive && !running) { gsap.ticker.add(tick); running = true; }
+        else if (!self.isActive && running) { gsap.ticker.remove(tick); running = false; }
+      }
+    });
+  }
+
   /* ---------- scroll motion ----------
     GSAP 3.11 에는 ScrollTrigger.sort() 가 없으므로
     pin 트리거는 페이지 위쪽부터 refreshPriority 를 높게 주어 순서대로 계산되게 한다.
@@ -519,6 +569,17 @@
         vtl.to(".value-tit", {autoAlpha: 0.25, duration: 0.6}, 0.8);
       }
 
+      /* 섹션 제목 : 줄 단위 마스크 리빌 */
+      if (c.motion) {
+        gsap.utils.toArray(".product-sec .sec-tit, .routine-sec .sec-tit, .number-sec .sec-tit").forEach(function (t) {
+          gsap.from(t.querySelectorAll(".line > span"), {
+            yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.1,
+            scrollTrigger: {trigger: t, start: "top 88%"}
+          });
+        });
+        gsap.from(".number-sec .sec-label", {y: 30, autoAlpha: 0, duration: 0.8, scrollTrigger: {trigger: ".number-sec", start: "top 80%"}});
+      }
+
       /* 2-2. number : 오도미터 */
       if (c.motion) {
         gsap.utils.toArray(".number-item").forEach(function (item, i) {
@@ -557,7 +618,8 @@
           .to(firstTxt, {autoAlpha: 1, y: 0, duration: 0.5}, "-=0.25")
           .to(track, {x: function () { return -dist(); }, duration: 3, ease: "none"})
           .to(".ingredient-panel .panel-bg img", {xPercent: 12, duration: 3, ease: "none"}, "<")
-          .to(".ingredient-panel .panel-product", {rotate: -6, duration: 3, ease: "none"}, "<");
+          .to(".ingredient-panel .panel-product", {rotate: -6, duration: 3, ease: "none"}, "<")
+          .to(".ingredient-progress i", {scaleX: 1, duration: 3, ease: "none"}, "<");
       } else if (c.motion) {
         gsap.from(".ingredient-head > *", {
           y: 40, autoAlpha: 0, duration: 1, stagger: 0.1,
@@ -572,7 +634,7 @@
 
       /* 4. product */
       if (c.motion) {
-        gsap.utils.toArray(".product-sec .sec-label, .product-sec .sec-tit, .product-tab").forEach(function (el) {
+        gsap.utils.toArray(".product-sec .sec-label, .product-tab").forEach(function (el) {
           gsap.from(el, {y: 50, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: {trigger: el, start: "top 88%"}});
         });
         gsap.from(".product-item", {
@@ -597,13 +659,36 @@
         });
       }
       if (c.motion) {
-        gsap.utils.toArray(".routine-sec .sec-label, .routine-sec .sec-tit").forEach(function (el) {
+        gsap.utils.toArray(".routine-sec .sec-label").forEach(function (el) {
           gsap.from(el, {y: 50, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: {trigger: el, start: "top 88%"}});
         });
         gsap.fromTo(".routine-visual",
           {clipPath: "inset(30% 20% 30% 20% round " + rem(300) + "px)"},
           {clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.4, ease: "expo.out",
             scrollTrigger: {trigger: ".routine-sec", start: "top 70%"}});
+      }
+
+      /* 4-1. pattern : 기울어진 제품 띠가 줄마다 반대 방향으로 흐른다 */
+      if (c.motion) {
+        var dirs = [-14, 12, -18];
+        gsap.utils.toArray(".pattern-row").forEach(function (row, i) {
+          gsap.fromTo(row, {xPercent: dirs[i] * -0.4}, {
+            xPercent: dirs[i], ease: "none",
+            scrollTrigger: {trigger: ".pattern-sec", start: "top bottom", end: "bottom top", scrub: 0.6}
+          });
+        });
+        gsap.from(".pattern-copy span", {
+          yPercent: 60, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.12,
+          scrollTrigger: {trigger: ".pattern-sec", start: "top 60%"}
+        });
+      }
+
+      /* footer : 거대한 워드마크가 글자별로 올라온다 */
+      if (c.motion) {
+        gsap.from(".footer-mark .char", {
+          yPercent: 100, duration: 1.2, ease: "expo.out", stagger: 0.05,
+          scrollTrigger: {trigger: ".medi-footer", start: "top 85%"}
+        });
       }
 
       /* 6. outro */
@@ -629,6 +714,8 @@
     splitWords(document.querySelector(".story-txt"));
     document.querySelectorAll(".hero-word .chars").forEach(splitChars);
     if (!reduceMotion) document.querySelectorAll(".number-sec .num").forEach(buildOdometer);
+    document.querySelectorAll(".product-sec .sec-tit, .routine-sec .sec-tit, .number-sec .sec-tit").forEach(splitLines);
+    document.querySelectorAll(".footer-mark .chars").forEach(splitChars);
     initLenis();
     initHeader();
     initCursor();
@@ -636,8 +723,10 @@
     initHeroCanvas();
     initHeroParallax();
     initProduct();
+    initProductTilt();
     initRoutine();
     initMotion();
+    initMarquee();
   });
 
   /* 이미지까지 로드된 뒤 인트로 재생 (최대 4초 대기) */

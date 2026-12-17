@@ -194,6 +194,27 @@ html.lenis, html.lenis body {height: auto;}
 .ingredient-panel .panel-product {position: relative; z-index: 1; flex: 0 0 auto; width: 460rem; padding: 30rem; border-radius: 32rem; background-color: #fff; box-shadow: 0 40rem 80rem rgba(0, 0, 0, 0.3); transform: rotate(6deg);}
 .ingredient-panel .panel-product img {display: block; width: 100%; border-radius: 16rem;}
 
+/* ---------- ingredient progress ---------- */
+.ingredient-progress {display: none;}
+.ingredient-sec.is-horizontal .ingredient-progress {position: absolute; right: calc((100vw - 1220rem) / 2); bottom: 70rem; left: calc((100vw - 1220rem) / 2); z-index: 3; display: block; height: 2px; background-color: rgba(255, 255, 255, 0.25);}
+.ingredient-progress i {display: block; height: 100%; background-color: #fff; transform: scaleX(0); transform-origin: left center;}
+
+/* ---------- pattern (기울어진 제품 띠) ---------- */
+.pattern-sec {position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 110vh; background-color: var(--medi-main);}
+.pattern-sec::after {position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; background: radial-gradient(closest-side, rgba(4, 30, 33, 0.7), rgba(4, 30, 33, 0.15)); content: "";}
+.pattern-rows {position: absolute; top: 50%; left: 50%; display: flex; flex-direction: column; gap: 24rem; transform: translate(-50%, -50%) rotate(-12deg);}
+.pattern-row {display: flex; gap: 24rem; width: max-content; will-change: transform;}
+.pattern-row:nth-child(2) {margin-left: -600rem;}
+.pattern-row li {overflow: hidden; flex: 0 0 auto; width: 260rem; border-radius: 20rem; background-color: #fff;}
+.pattern-row img {display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain;}
+.pattern-copy {position: relative; z-index: 2; font-family: "Pretendard-Black"; font-size: 150rem; line-height: 0.95; letter-spacing: -0.05em; text-align: center; color: #fff;}
+.pattern-copy span {display: block;}
+.pattern-copy span:last-child {font-family: "Pretendard-ExtraLight"; font-style: italic; color: #bfe8df;}
+
+/* ---------- 제목 줄 마스크 ---------- */
+.sec-tit .line {overflow: hidden; display: block; padding-bottom: 0.04em;}
+.sec-tit .line > span {display: inline-block;}
+
 /* ---------- product ---------- */
 .product-sec {padding: 200rem 0; background-color: #fff;}
 .product-sec .product-head {display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 70rem;}
@@ -204,7 +225,8 @@ html.lenis, html.lenis body {height: auto;}
 .product-sec .tab-btn.is-active {border-color: var(--medi-main); color: #fff; background-color: var(--medi-main);}
 .product-slider {padding: 0 calc((100vw - 1220rem) / 2);}
 .product-slider .swiper-wrapper {margin: 0; padding: 0;}
-.product-item {width: 380rem; padding: 24rem 24rem 32rem; border-radius: 24rem; background-color: #f4f6f5; transition: background-color 0.4s ease;}
+.product-item {width: 380rem; padding: 24rem 24rem 32rem; border-radius: 24rem; background-color: #f4f6f5; transition: background-color 0.4s ease, box-shadow 0.4s ease; transform-style: preserve-3d;}
+.product-item:hover {box-shadow: 0 30rem 60rem rgba(11, 92, 99, 0.15);}
 .product-item.is-hide {display: none;}
 .product-item .img {overflow: hidden; margin-bottom: 26rem; border-radius: 16rem; background-color: #fff;}
 .product-item .img img {display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; transition: transform 0.8s var(--medi-ease);}
@@ -261,6 +283,7 @@ html.lenis, html.lenis body {height: auto;}
 .outro-sec .marquee {position: absolute; bottom: 40rem; left: 0; z-index: 2; overflow: hidden; width: 100%; opacity: 0.35;}
 .outro-sec .marquee-track {display: flex; width: max-content; animation: marquee 30s linear infinite;}
 .outro-sec .marquee-track span {padding-right: 0.3em; font-family: "Pretendard-Bold"; font-size: 40rem; white-space: nowrap; letter-spacing: 0.08em;}
+.outro-sec .marquee.is-js .marquee-track {animation: none;}
 @keyframes marquee {
   0% {transform: translateX(0);}
   100% {transform: translateX(-50%);}
@@ -272,6 +295,10 @@ html.lenis, html.lenis body {height: auto;}
 .medi-footer .footer-logo {width: 180rem; margin-bottom: 30rem; opacity: 0.9;}
 .medi-footer .notice {word-break: keep-all;}
 .medi-footer .credit {margin-top: 16rem; opacity: 0.6;}
+.medi-footer {padding-bottom: 0;}
+.medi-footer .footer-mark {overflow: hidden; margin-top: 80rem; font-family: "Pretendard-Black"; font-size: 18.4vw; line-height: 0.8; letter-spacing: -0.05em; text-align: center; white-space: nowrap; color: #bfe8df;}
+.medi-footer .footer-mark .chars {display: block; padding-top: 0.06em;}
+.medi-footer .footer-mark .char {display: inline-block; background: linear-gradient(180deg, #bfe8df 10%, #0b5c63 90%); -webkit-background-clip: text; background-clip: text; color: transparent;}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -306,7 +333,7 @@ html.lenis, html.lenis body {height: auto;}
   .hero-obj {width: 320rem; height: 320rem; margin: -160rem 0 0 -160rem;}
   .hero-obj .obj {border-radius: 20rem;}
   .hero-obj .obj-main {top: 40rem; left: 50rem; width: 230rem;}
-  .hero-obj .obj-back {top: -30rem; left: -80rem; width: 150rem;}
+  .hero-obj .obj-back {top: -60rem; left: -90rem; z-index: -1; width: 150rem;}
   .hero-obj .obj-sub {right: -70rem; bottom: -10rem; width: 130rem;}
   .hero-copy {bottom: 12%; left: 24rem; font-size: 22rem;}
   .hero-expand .expand-txt {left: 24rem; right: 24rem;}
@@ -354,6 +381,11 @@ html.lenis, html.lenis body {height: auto;}
 
   .outro-sec .outro-tit {font-size: 64rem;}
 
+  .pattern-sec {height: 90vh;}
+  .pattern-row li {width: 160rem; border-radius: 14rem;}
+  .pattern-row:nth-child(2) {margin-left: -300rem;}
+  .pattern-copy {font-size: 80rem;}
+
   .medi-footer .inner {width: calc(100% - 48rem);}
   .outro-sec .marquee-track span {font-size: 28rem;}
 }
@@ -376,4 +408,5 @@ html.lenis, html.lenis body {height: auto;}
   .ingredient-panel .panel-product {width: 200rem;}
   .routine-sec .routine-visual {height: 300rem;}
   .outro-sec .outro-tit {font-size: 44rem;}
+  .pattern-copy {font-size: 56rem;}
 }
