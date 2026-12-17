@@ -87,8 +87,6 @@ html:not(.js) .loader {display: none;}
 /* ---------- hero ---------- */
 .hero {position: relative; height: 100vh; height: 100svh;}
 .hero-stage {position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bone);}
-.hero-gl {position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none;}
-.hero.is-gl .hero-frame-img {visibility: hidden;}
 .hero-frame {position: absolute; inset: 0; z-index: 1; clip-path: inset(var(--fy) var(--fx) var(--fy) var(--fx));}
 .hero-frame-img, .hero-frame-img img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
 .hero-over {position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--pad) 120rem; color: var(--bone); background: linear-gradient(to top, rgba(10, 12, 11, 0.55), rgba(10, 12, 11, 0) 55%); opacity: 0;}

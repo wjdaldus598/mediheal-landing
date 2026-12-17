@@ -207,7 +207,6 @@
   /* ==================================================================
     THREE.JS — shared
   ================================================================== */
-  var heroState = { p: 0, zoom: 1 };
   var formulaState = { p: 0 };
   var useGL = (function () {
     if (reduce || !window.THREE) return false;
@@ -216,145 +215,6 @@
       return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
     } catch (e) { return false; }
   })();
-
-  /* ---------- hero : liquid image plane ---------- */
-  var HERO_VS = [
-    'uniform float uBend;',
-    'uniform float uTime;',
-    'uniform float uVel;',
-    'uniform vec2 uRes;',
-    'varying vec2 vUv;',
-    'varying vec2 vScreen;',
-    'void main() {',
-    '  vUv = uv;',
-    '  vec4 w = modelMatrix * vec4(position, 1.0);',
-    '  vScreen = w.xy / uRes + 0.5;',
-    '  vec3 p = position;',
-    '  float b = sin(uv.x * 3.14159) * sin(uv.y * 3.14159);',
-    '  p.z += b * uBend;',
-    '  p.z += sin(uv.y * 6.0 + uTime * 2.0) * uVel * 60.0;',
-    '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);',
-    '}'
-  ].join('\n');
-
-  var HERO_FS = [
-    'precision highp float;',
-    'uniform sampler2D uTex;',
-    'uniform vec2 uImg;',
-    'uniform vec2 uRes;',
-    'uniform vec2 uMouse;',
-    'uniform float uFocus;',
-    'uniform float uZoom;',
-    'uniform float uHover;',
-    'uniform float uTime;',
-    'uniform float uVel;',
-    'varying vec2 vUv;',
-    'varying vec2 vScreen;',
-    'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
-    'float noise(vec2 p) {',
-    '  vec2 i = floor(p), f = fract(p);',
-    '  f = f * f * (3.0 - 2.0 * f);',
-    '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);',
-    '}',
-    'vec2 cover(vec2 uv) {',
-    '  float rs = uRes.x / uRes.y, ri = uImg.x / uImg.y;',
-    '  vec2 s = rs < ri ? vec2(ri / rs, 1.0) : vec2(1.0, rs / ri);',
-    '  vec2 off = vec2((s.x - 1.0) * uFocus, (s.y - 1.0) * 0.5);',
-    '  return (uv + off) / s;',
-    '}',
-    'void main() {',
-    '  vec2 suv = (vScreen - 0.5) / uZoom + 0.5;',
-    '  vec2 asp = vec2(uRes.x / uRes.y, 1.0);',
-    '  vec2 diff = (vUv - uMouse) * asp;',
-    '  float d = length(diff);',
-    '  float n = noise(vUv * 5.0 + uTime * 0.5);',
-    '  float ring = smoothstep(0.5, 0.0, d) * uHover;',
-    '  float wave = sin(d * 28.0 - uTime * 5.0) * 0.5 + 0.5;',
-    '  vec2 disp = normalize(diff + 1e-5) * ring * (0.05 + wave * 0.045 + n * 0.04);',
-    '  disp.y += uVel * 0.04 * sin(vUv.x * 9.0 + uTime * 3.0);',
-    '  float sh = ring * 0.022 + abs(uVel) * 0.03;',
-    '  float r = texture2D(uTex, cover(suv - disp * 1.25 + vec2(sh, 0.0))).r;',
-    '  float g = texture2D(uTex, cover(suv - disp)).g;',
-    '  float b = texture2D(uTex, cover(suv - disp * 0.75 - vec2(sh, 0.0))).b;',
-    '  gl_FragColor = vec4(r, g, b, 1.0);',
-    '}'
-  ].join('\n');
-
-  function initHeroGL() {
-    if (!useGL) return;
-    var hero = $('.hero'), stage = $('.hero-stage'), canvas = $('.hero-gl'), next = $('.philo');
-    var imgEl = $('.hero-frame-img img');
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(45, 1, 10, 5000);
-    var u = {
-      uTex: { value: null }, uImg: { value: new THREE.Vector2(1, 1) }, uRes: { value: new THREE.Vector2(1, 1) },
-      uFocus: { value: 0.5 }, uZoom: { value: 1 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
-      uHover: { value: 0 }, uTime: { value: 0 }, uVel: { value: 0 }, uBend: { value: 0 }
-    };
-    var mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1, 48, 48),
-      new THREE.ShaderMaterial({ uniforms: u, vertexShader: HERO_VS, fragmentShader: HERO_FS })
-    );
-    scene.add(mesh);
-
-    var W = 1, H = 1, fx = 0.4, fy = 0.25;
-    function size() {
-      W = stage.clientWidth; H = stage.clientHeight;
-      renderer.setSize(W, H, false);
-      var dist = 900;
-      camera.aspect = W / H;
-      camera.position.z = dist;
-      camera.fov = 2 * Math.atan(H / 2 / dist) * 180 / Math.PI;
-      camera.updateProjectionMatrix();
-      u.uRes.value.set(W, H);
-      u.uFocus.value = window.innerWidth <= 1024 ? 0.28 : 0.5;
-      fx = parseFloat(cssVar('--fx')) / 100;
-      fy = parseFloat(cssVar('--fy')) / 100;
-    }
-    size();
-    window.addEventListener('resize', size);
-
-    new THREE.TextureLoader().load(imgEl.currentSrc || imgEl.src, function (t) {
-      t.minFilter = THREE.LinearFilter;
-      t.generateMipmaps = false;
-      u.uTex.value = t;
-      u.uImg.value.set(t.image.width, t.image.height);
-      hero.classList.add('is-gl');
-    });
-
-    var m = { x: 0, y: 0, on: false }, hov = 0, vel = 0;
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      m.x = e.clientX - r.left; m.y = e.clientY - r.top; m.on = true;
-    });
-    stage.addEventListener('pointerleave', function () { m.on = false; });
-
-    gsap.ticker.add(function (time) {
-      if (!u.uTex.value || next.getBoundingClientRect().top <= 0) return;
-      var p = heroState.p;
-      var x = fx * W * (1 - p), y = fy * H * (1 - p);
-      var w = W * (1 - 2 * fx) + W * 2 * fx * p;
-      var h = H * (1 - 2 * fy) + H * 2 * fy * p;
-      mesh.scale.set(w, h, 1);
-      mesh.position.set(x + w / 2 - W / 2, H / 2 - (y + h / 2), 0);
-      var inside = m.on && m.x > x && m.x < x + w && m.y > y && m.y < y + h;
-      hov += ((inside ? 1 : 0) - hov) * 0.06;
-      if (inside) {
-        u.uMouse.value.x += ((m.x - x) / w - u.uMouse.value.x) * 0.12;
-        u.uMouse.value.y += ((1 - (m.y - y) / h) - u.uMouse.value.y) * 0.12;
-      }
-      var v = lenis ? lenis.velocity : 0;
-      vel += (clamp(-1, 1, v / 60) - vel) * 0.1;
-      u.uHover.value = hov;
-      u.uTime.value = time;
-      u.uVel.value = vel;
-      u.uZoom.value = heroState.zoom;
-      u.uBend.value = Math.sin(p * Math.PI) * -260;
-      renderer.render(scene, camera);
-    });
-  }
 
   /* ---------- formula : particle morph (photo → cell → sheet mask → wordmark) ---------- */
   var FORM_VS = [
@@ -638,7 +498,6 @@
         .fromTo('.hero-frame', { clipPath: 'inset(' + fy + ' ' + fx + ' ' + fy + ' ' + fx + ')' },
           { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 1 }, 0)
         .fromTo('.hero-frame-img img', { scale: 1 }, { scale: 1.1, ease: 'power2.inOut', duration: 1 }, 0)
-        .fromTo(heroState, { p: 0, zoom: 1 }, { p: 1, zoom: 1.1, ease: 'power2.inOut', duration: 1 }, 0)
         .to('.hero-over', { opacity: 1, duration: 0.25 }, 0.75)
         .fromTo('.hero-over .ln > span', { yPercent: 115 }, { yPercent: 0, stagger: 0.12, duration: 0.45, ease: 'power3.out' }, 0.8)
         .to({}, { duration: 0.35 });
@@ -890,7 +749,6 @@
   function start() {
     if (started) return;
     started = true;
-    initHeroGL();
     initFormula();
     if (reduce) { formulaState.p = 1; $('.formula').classList.add('formula-fallback'); }
     ScrollTrigger.refresh();
