@@ -3,7 +3,7 @@
 > 스킨케어 브랜드 MEDIHEAL을 주제로 한 비공식 브랜드 랜딩 리디자인입니다. 웹 퍼블리셔 wjdaldus598의 개인 포트폴리오이며, 공식 MEDIHEAL 사이트가 아니고 상업적 목적이 없습니다. 공식 사이트는 https://mediheal.com 입니다.
 
 ## Page
-- [MEDIHEAL 브랜드 랜딩 리디자인](https://wjdaldus598.github.io/mediheal-landing/html/kr/medi-landing.html): 에디토리얼 타이포그래피, GSAP ScrollTrigger 스크롤 인터랙션, Three.js 파티클 모핑을 반응형으로 구현한 한 페이지 랜딩
+- [MEDIHEAL 브랜드 랜딩 리디자인](https://wjdaldus598.github.io/mediheal-landing/): 에디토리얼 타이포그래피, GSAP ScrollTrigger 스크롤 인터랙션, Three.js 파티클 모핑을 반응형으로 구현한 한 페이지 랜딩
 
 ## What it demonstrates
 - Editorial layout: Instrument Serif 디스플레이 + Geist 본문 + Geist Mono 라벨, 비대칭 그리드, 2색(본 화이트/잉크) 팔레트
